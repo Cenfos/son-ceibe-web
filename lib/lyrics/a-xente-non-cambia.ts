@@ -958,225 +958,120 @@ latexando o corazón.
     lyricsFormat: "chorded",
     hasChords: true,
     lyrics: `INTRO
+| G | D | Em | C | G | D | C | D |
 
+[Estrofa 1]
 
-| G | D | Em | C |
+G
+Un día comezas andar,
+D
+pouco a pouco es peregrino!
+Em
+Pois o camiño os teus pés,
+C
+moitas historias van ver!
 
-| G | D | C | D |
+G
+Cada quen fixo o camiño,
+D
+ao seu modo ao seu andar,
+Em
+Non hai fin, só percorrido,
+C
+moito tempo compartido!
 
+G
+Mil historias no camiño,
+D
+día e noite xuntos van
+Em
+Son os pobres peregrinos
+C
+sempre sen mirar atrás
 
-(G) Un día comezas andar,
-
-(D) pouco a pouco es peregrino!
-
-(Em) Pois o camiño os teus pés,
-
-(C) moitas historias van ver!
-
-
-(G) Cada quen fixo o camiño,
-
-(D) ao seu modo ao seu andar,
-
-(Em) Non hai fin, só percorrido,
-
-(C) moito tempo compartido!
-
-
-(Em) Van camiño da lembranza,
-
-(C) van en busca do seu ser!
-
-(G) Máis o que foi no camiño,
-
-(D) todo aquilo non vas crer!
-
-
-(G) Mil historias no camiño,
-
-(D) día e noite xuntos van,
-
-(Em) Son os pobres peregrinos,
-
-(C) sempre sen mirar atrás.
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(Em) só un latexo peregrino!
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(C) D              G
-
+C
+¡Ei, Santiago, xa se sente!
+G
+Canta xunta toda a xente!
+D
+Non hai meta nin destino,
+Em
 só un latexo peregrino!
 
+G
+Era un mozo peregrino,
+D
+que empezou só o camiño,
+Em
+mais logo de andar un pouco,
+C
+xa ía arrimado cos outros!
 
-(G) Era un mozo peregrino,
+G
+Moitas amizades fixo,
+D
+desas que se han de lembrar,
+Em
+pois xuntos faise o camiño,
+C
+xa na noite un grolo vai!
 
-(D) que empezou só o camiño,
+G
+Mil historias no camiño,
+D
+día e noite xuntos van
+Em
+Son os pobres peregrinos
+C
+sempre sen mirar atrás
 
-(Em) mais logo de andar un pouco,
-
-(C) xa ía arrimado cos outros!
-
-
-(G) Moitas amizades fixo,
-
-(D) desas que se han de lembrar,
-
-(Em) pois xuntos faise o camiño,
-
-(C) xa na noite un grolo vai!
-
-
-(G) Moitas vieiras peregrino,
-
-(D) Compostela está a agardar,
-
-(Em) ti camiña peregrino,
-
-(C) coa túa vara pra axudar!
-
-
-(G) Mil historias no camiño,
-
-(D) día e noite xuntos van,
-
-(Em) Son os pobres peregrinos,
-
-(C) sempre sen mirar atrás.
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(Em) só un latexo peregrino!
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(C) D              G
-
+C
+¡Ei, Santiago, xa se sente!
+G
+Canta xunta toda a xente!
+D
+Non hai meta nin destino,
+Em
 só un latexo peregrino!
 
+Em
+No Cebreiro sopra o vento,
+C
+en Melide hai polbo á feira,
+G
+En cada taberna tiñas,
+D
+peixe, carne ou zamburiñas!
 
-(Em) No Cebreiro sopra o vento,
+Em
+Hai quen camiñaba só,
+C
+hai quen roda ata o solpor,
+G
+Hai quen perdeu o seu norte,
+D
+aquí vese andar mellor.
 
-(C) en Melide hai polbo á feira,
+G
+Mil historias no camiño,
+D
+día e noite xuntos van
+Em
+Son os pobres peregrinos
+C
+sempre sen mirar atrás
 
-(G) En cada taberna tiñas,
-
-(D) peixe, carne ou zamburiñas!
-
-
-(Em) Hai quen camiñaba só,
-
-(C) hai quen roda ata o solpor,
-
-(G) Hai quen perdeu o seu norte,
-
-(D) aquí vese andar mellor.
-
-
-(G) Nas costas pesa a mochila,
-
-(D) mais esta paisaxe brilla,
-
-(Em) xa estás perto meu amigo,
-
-(C) din que hai viño nesta vila!
-
-
-(G) Mil historias no camiño,
-
-(D) día e noite xuntos van,
-
-(Em) Son os pobres peregrinos,
-
-(C) sempre sen mirar atrás.
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(Em) só un latexo peregrino!
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(C) D              G
-
+C
+¡Ei, Santiago, xa se sente!
+G
+Canta xunta toda a xente!
+D
+Non hai meta nin destino,
+Em
 só un latexo peregrino!
-
-
-(G) Desde Sarria a Compostela,
-
-(D) desde o mundo ata a taberna,
-
-(Em) Cada paso conta historias,
-
-(C) cada noite xa é unha festa!
-
-
-(G) E cando soan as campás,
-
-(D) xa na praza do Obradoiro,
-
-(Em) ninguén chega sendo o mesmo,
-
-(C) leva o Camiño no peito!
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(Em) só un latexo peregrino!
-
-
-(C) ¡Ei, Santiago, xa se sente!
-
-(G) Canta xunta toda a xente!
-
-(D) Non hai meta nin destino,
-
-(C) D              G
-
-só un latexo peregrino!
-
 
 FINAL
-
-
-| Em | C | G | D |
-
-| Em | C | D | G |`,
+| Em | C | G | D | Em | C | D | G |`,
   },
   {
     title: "Tatuaxes na Memoria",
