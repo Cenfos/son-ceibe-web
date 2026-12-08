@@ -7093,47 +7093,11 @@
                 "C"
               ]
             ]
-          },
-          {
-            "text": "Van camiño da lembranza,",
-            "chords": [
-              [
-                0,
-                "Em"
-              ]
-            ]
-          },
-          {
-            "text": "van en busca do seu ser!",
-            "chords": [
-              [
-                0,
-                "C"
-              ]
-            ]
-          },
-          {
-            "text": "Máis o que foi no camiño,",
-            "chords": [
-              [
-                0,
-                "G"
-              ]
-            ]
-          },
-          {
-            "text": "todo aquilo non vas crer!",
-            "chords": [
-              [
-                0,
-                "D"
-              ]
-            ]
           }
         ]
       },
       {
-        "title": "Estrofa 2",
+        "title": "Retrouso",
         "lines": [
           {
             "text": "Mil historias no camiño,",
@@ -7145,7 +7109,7 @@
             ]
           },
           {
-            "text": "día e noite xuntos van,",
+            "text": "día e noite xuntos van",
             "chords": [
               [
                 0,
@@ -7154,7 +7118,7 @@
             ]
           },
           {
-            "text": "Son os pobres peregrinos,",
+            "text": "Son os pobres peregrinos",
             "chords": [
               [
                 0,
@@ -7163,19 +7127,14 @@
             ]
           },
           {
-            "text": "sempre sen mirar atrás.",
+            "text": "sempre sen mirar atrás",
             "chords": [
               [
                 0,
                 "C"
               ]
             ]
-          }
-        ]
-      },
-      {
-        "title": "Retrouso",
-        "lines": [
+          },
           {
             "text": "¡Ei, Santiago, xa se sente!",
             "chords": [
@@ -7211,55 +7170,11 @@
                 "Em"
               ]
             ]
-          },
-          {
-            "text": "¡Ei, Santiago, xa se sente!",
-            "chords": [
-              [
-                0,
-                "C"
-              ]
-            ]
-          },
-          {
-            "text": "Canta xunta toda a xente!",
-            "chords": [
-              [
-                0,
-                "G"
-              ]
-            ]
-          },
-          {
-            "text": "Non hai meta nin destino,",
-            "chords": [
-              [
-                0,
-                "D"
-              ]
-            ]
-          },
-          {
-            "text": "só un latexo peregrino!",
-            "chords": [
-              [
-                0,
-                "C"
-              ],
-              [
-                2,
-                "D"
-              ],
-              [
-                17,
-                "G"
-              ]
-            ]
           }
         ]
       },
       {
-        "title": "Estrofa 3",
+        "title": "Estrofa 2",
         "lines": [
           {
             "text": "Era un mozo peregrino,",
@@ -7332,47 +7247,11 @@
                 "C"
               ]
             ]
-          },
-          {
-            "text": "Moitas vieiras peregrino,",
-            "chords": [
-              [
-                0,
-                "G"
-              ]
-            ]
-          },
-          {
-            "text": "Compostela está a agardar,",
-            "chords": [
-              [
-                0,
-                "D"
-              ]
-            ]
-          },
-          {
-            "text": "ti camiña peregrino,",
-            "chords": [
-              [
-                0,
-                "Em"
-              ]
-            ]
-          },
-          {
-            "text": "coa túa vara pra axudar!",
-            "chords": [
-              [
-                0,
-                "C"
-              ]
-            ]
           }
         ]
       },
       {
-        "title": "Estrofa 4",
+        "title": "Retrouso",
         "lines": [
           {
             "text": "Mil historias no camiño,",
@@ -7384,7 +7263,7 @@
             ]
           },
           {
-            "text": "día e noite xuntos van,",
+            "text": "día e noite xuntos van",
             "chords": [
               [
                 0,
@@ -7393,7 +7272,7 @@
             ]
           },
           {
-            "text": "Son os pobres peregrinos,",
+            "text": "Son os pobres peregrinos",
             "chords": [
               [
                 0,
@@ -7402,27 +7281,54 @@
             ]
           },
           {
-            "text": "sempre sen mirar atrás.",
+            "text": "sempre sen mirar atrás",
             "chords": [
               [
                 0,
                 "C"
               ]
             ]
-          }
-        ]
-      },
-      {
-        "title": "Retrouso",
-        "lines": [
+          },
           {
-            "text": "Repite o retrouso completo.",
-            "kind": "repeat"
+            "text": "¡Ei, Santiago, xa se sente!",
+            "chords": [
+              [
+                0,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "Canta xunta toda a xente!",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "Non hai meta nin destino,",
+            "chords": [
+              [
+                0,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "só un latexo peregrino!",
+            "chords": [
+              [
+                0,
+                "Em"
+              ]
+            ]
           }
         ]
       },
       {
-        "title": "Estrofa 5",
+        "title": "Estrofa 3",
         "lines": [
           {
             "text": "No Cebreiro sopra o vento,",
@@ -7495,47 +7401,11 @@
                 "D"
               ]
             ]
-          },
-          {
-            "text": "Nas costas pesa a mochila,",
-            "chords": [
-              [
-                0,
-                "G"
-              ]
-            ]
-          },
-          {
-            "text": "mais esta paisaxe brilla,",
-            "chords": [
-              [
-                0,
-                "D"
-              ]
-            ]
-          },
-          {
-            "text": "xa estás perto meu amigo,",
-            "chords": [
-              [
-                0,
-                "Em"
-              ]
-            ]
-          },
-          {
-            "text": "din que hai viño nesta vila!",
-            "chords": [
-              [
-                0,
-                "C"
-              ]
-            ]
           }
         ]
       },
       {
-        "title": "Estrofa 6",
+        "title": "Retrouso",
         "lines": [
           {
             "text": "Mil historias no camiño,",
@@ -7547,7 +7417,7 @@
             ]
           },
           {
-            "text": "día e noite xuntos van,",
+            "text": "día e noite xuntos van",
             "chords": [
               [
                 0,
@@ -7556,7 +7426,7 @@
             ]
           },
           {
-            "text": "Son os pobres peregrinos,",
+            "text": "Son os pobres peregrinos",
             "chords": [
               [
                 0,
@@ -7565,30 +7435,25 @@
             ]
           },
           {
-            "text": "sempre sen mirar atrás.",
+            "text": "sempre sen mirar atrás",
             "chords": [
               [
                 0,
                 "C"
               ]
             ]
-          }
-        ]
-      },
-      {
-        "title": "Retrouso",
-        "lines": [
+          },
           {
-            "text": "Repite o retrouso completo.",
-            "kind": "repeat"
-          }
-        ]
-      },
-      {
-        "title": "Estrofa 7",
-        "lines": [
+            "text": "¡Ei, Santiago, xa se sente!",
+            "chords": [
+              [
+                0,
+                "C"
+              ]
+            ]
+          },
           {
-            "text": "Desde Sarria a Compostela,",
+            "text": "Canta xunta toda a xente!",
             "chords": [
               [
                 0,
@@ -7597,7 +7462,7 @@
             ]
           },
           {
-            "text": "desde o mundo ata a taberna,",
+            "text": "Non hai meta nin destino,",
             "chords": [
               [
                 0,
@@ -7606,67 +7471,13 @@
             ]
           },
           {
-            "text": "Cada paso conta historias,",
+            "text": "só un latexo peregrino!",
             "chords": [
               [
                 0,
                 "Em"
               ]
             ]
-          },
-          {
-            "text": "cada noite xa é unha festa!",
-            "chords": [
-              [
-                0,
-                "C"
-              ]
-            ]
-          },
-          {
-            "text": "E cando soan as campás,",
-            "chords": [
-              [
-                0,
-                "G"
-              ]
-            ]
-          },
-          {
-            "text": "xa na praza do Obradoiro,",
-            "chords": [
-              [
-                0,
-                "D"
-              ]
-            ]
-          },
-          {
-            "text": "ninguén chega sendo o mesmo,",
-            "chords": [
-              [
-                0,
-                "Em"
-              ]
-            ]
-          },
-          {
-            "text": "leva o Camiño no peito!",
-            "chords": [
-              [
-                0,
-                "C"
-              ]
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Retrouso",
-        "lines": [
-          {
-            "text": "Repite o retrouso completo.",
-            "kind": "repeat"
           }
         ]
       },
