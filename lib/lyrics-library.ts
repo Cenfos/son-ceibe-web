@@ -2,6 +2,7 @@
 import { songLyrics } from "@/lib/lyrics"
 import { albums, singles } from "@/lib/content"
 import { albumPath, albumSlug } from "@/lib/album-path"
+import { lyricPath } from "@/lib/lyric-path"
 import type { LyricIndexEntry, LyricCollection } from "@/lib/lyrics-library-types"
 
 import { lyricSlug } from "@/lib/songbook-downloads"
@@ -13,3 +14,11 @@ export const lyricCollections: LyricCollection[] = [
   ...albums.map(album => ({ id: albumSlug(album), title: album.title, cover: album.cover, href: albumPath(album), count: lyricIndex.filter(song => song.collections.includes(album.title)).length })),
   { id: "singles", title: "Singles", cover: singles[0]?.cover ?? "/son-ceibe-logo.webp", href: "/singles", count: lyricIndex.filter(song => song.collections.includes("Singles")).length, singles: true },
 ]
+
+const publishedLyricIds = new Set(publicLyricRecords.map(({ id }) => id))
+export const singleLyricPaths: Partial<Record<string, string>> = Object.fromEntries(
+  singles.flatMap(single => {
+    const id = lyricSlug(single.title)
+    return publishedLyricIds.has(id) ? [[single.id, lyricPath(id)] as const] : []
+  }),
+)

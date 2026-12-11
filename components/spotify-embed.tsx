@@ -34,8 +34,8 @@ export function SpotifyEmbed({ albumId, title, autoPlay = false, heroButtonLabel
   }
 
   return <>
-    <button type="button" onClick={openPlayer} aria-haspopup="dialog" aria-label={heroButtonLabel ? heroButtonLabel + " · " + title : undefined} className={heroButtonLabel ? "relative mx-auto inline-flex min-h-12 min-w-40 items-center justify-center rounded-full bg-primary px-12 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-opacity hover:opacity-90" : "flex min-h-16 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"}>
-      <Play className={heroButtonLabel ? "absolute left-5 top-1/2 size-4 -translate-y-1/2 fill-current text-primary-foreground" : "size-4 shrink-0 fill-current text-primary"} aria-hidden="true" />
+    <button type="button" onClick={openPlayer} aria-haspopup="dialog" className={heroButtonLabel ? "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-opacity hover:opacity-90 sm:px-6" : "flex min-h-16 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"}>
+      <Play className={heroButtonLabel ? "size-4 shrink-0 fill-current" : "size-4 shrink-0 fill-current text-primary"} aria-hidden="true" />
       {heroButtonLabel ?? ((lang === "gl" ? "Escoitar en Spotify" : "Escuchar en Spotify") + " · " + title)}
     </button>
 

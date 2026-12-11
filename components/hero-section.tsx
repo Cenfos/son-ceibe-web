@@ -1,54 +1,58 @@
 "use client"
 
+import Link from "next/link"
+import { ArrowRight, Play } from "lucide-react"
+import { HeroCoastImage, HeroWordmarkImage } from "@/components/hero-images"
 import { useLanguage } from "@/components/language-provider"
-import Image from "next/image"
-import { albums } from "@/lib/content"
 import { SpotifyEmbed } from "@/components/spotify-embed"
-import { AlbumStoreLinks } from "@/components/album-store-links"
+import { albumPath } from "@/lib/album-path"
+import { albums } from "@/lib/content"
 
 export function HeroSection() {
-  const { tr, lang } = useLanguage()
+  const { tr } = useLanguage()
+  const album = albums[0]
+  const listenUrl = album && (
+    album.links.spotify || album.links.youtubeMusic || album.links.amazonMusic ||
+    album.links.appleMusic || album.links.youtube || album.links.bandcamp
+  )
+  const listenLabel = album && (tr.hero.listen + " " + album.title)
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[80vh] items-center justify-center overflow-hidden pb-20 pt-28"
+      className="relative flex min-h-[72svh] items-center justify-center overflow-hidden pb-14 pt-24 sm:pb-20 sm:pt-28"
     >
-      {/* Imagen de fondo */}
       <div className="absolute inset-0">
-          <Image
-          src="/hero-costa-galega-v2.webp"
-          alt="Paisaxe da costa galega cun faro ao solpor"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[80%_40%] md:object-[50%_40%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/30" />
+        <HeroCoastImage priority portraitCrop />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/65 to-background/25" />
       </div>
 
-      {/* Contenido */}
-      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center md:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-4 text-center md:px-6">
         <h1 className="sr-only">Son Ceibe</h1>
-        <Image
-          src="/son-ceibe-wordmark-wood.png"
-          alt=""
-          aria-hidden="true"
-          width={1728}
-          height={928}
-          priority
-          sizes="(max-width: 640px) 90vw, 580px"
-          className="mx-auto h-auto w-full max-w-[580px] drop-shadow-[0_3px_3px_rgba(0,0,0,0.65)]"
-        />
+        <HeroWordmarkImage />
         <p className="mt-4 text-xl font-medium tracking-wide text-accent sm:text-2xl">
           {tr.hero.tagline}
         </p>
-        <p className="mx-auto mt-6 max-w-2xl whitespace-pre-line text-pretty text-lg leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-foreground sm:mt-4">
           {tr.hero.subtitle}
         </p>
 
-        {albums[0] && <div className="mx-auto mt-9 flex max-w-3xl flex-wrap items-center justify-center gap-3">{albums[0].spotifyAlbumId ? <SpotifyEmbed albumId={albums[0].spotifyAlbumId} title={albums[0].title} autoPlay heroButtonLabel={tr.hero.listen} /> : albums[0].links.youtubeMusic ? <a href={albums[0].links.youtubeMusic} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">{lang === "gl" ? "Escoitar en YouTube Music" : "Escuchar en YouTube Music"}</a> : null}<AlbumStoreLinks album={albums[0]} /></div>}
-
+        {album && (
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+            {album.spotifyAlbumId ? (
+              <SpotifyEmbed albumId={album.spotifyAlbumId} title={album.title} autoPlay heroButtonLabel={listenLabel} />
+            ) : listenUrl ? (
+              <a href={listenUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90 sm:px-6">
+                <Play className="size-4 shrink-0 fill-current" aria-hidden="true" />
+                {listenLabel}
+              </a>
+            ) : null}
+            <Link href={albumPath(album) + "#cancions"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary sm:px-6">
+              {tr.hero.viewSongs}
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   )

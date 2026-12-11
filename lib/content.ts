@@ -374,9 +374,9 @@ export const t = {
     },
     hero: {
       tagline: "Folk rock galego en fusión",
-      subtitle:
-        "Cancións que nacen da nosa terra.\nDescubre os singles e discos de Son Ceibe.",
+      subtitle: "Cancións que nacen da nosa terra.",
       listen: "Escoitar",
+      viewSongs: "Ver cancións e letras",
       discover: "Coñecer o proxecto",
     },
     music: {
@@ -476,9 +476,9 @@ export const t = {
     },
     hero: {
       tagline: "Folk rock gallego en fusión",
-      subtitle:
-        "Canciones que nacen de nuestra tierra.\nDescubre los singles y discos de Son Ceibe.",
+      subtitle: "Canciones que nacen de nuestra tierra.",
       listen: "Escuchar",
+      viewSongs: "Ver canciones y letras",
       discover: "Conocer el proyecto",
     },
     music: {

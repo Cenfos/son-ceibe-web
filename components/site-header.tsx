@@ -18,6 +18,7 @@ export function SiteHeader() {
     { href: "/videos", label: tr.nav.videos },
     { href: "/letras", label: tr.nav.lyrics },
     { href: "/grupo", label: tr.nav.about },
+    { href: "/contacto", label: tr.nav.contact },
     ...(pathname === "/" ? [{ href: "/studio", label: "Studio" }] : []),
   ]
 
@@ -48,7 +49,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               aria-current={pathname === link.href ? "page" : undefined}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -96,13 +97,13 @@ export function SiteHeader() {
 
       {/* Menú móvil desplegable */}
       {mobileOpen && (
-        <div className="absolute right-2 top-full mt-2 w-56 rounded-xl border border-border bg-background/95 shadow-xl backdrop-blur-md md:hidden">
-          <nav id="mobile-navigation" className="flex flex-col px-2 py-2" aria-label="Móbil">
+        <div className="absolute right-2 top-full mt-2 max-h-[calc(100dvh-5rem)] w-56 overflow-y-auto rounded-xl border border-border bg-background/95 shadow-xl backdrop-blur-md md:hidden">
+          <nav id="mobile-navigation" className="flex flex-col px-2 py-2" aria-label={lang === "gl" ? "Móbil" : "Móvil"}>
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
+                aria-current={pathname === link.href ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className="rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
               >

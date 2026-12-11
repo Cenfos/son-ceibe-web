@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { albumPath } from "@/lib/album-path"
 import { useState, type CSSProperties } from "react"
-import { Download, ExternalLink, Music, RotateCcw } from "lucide-react"
+import { ArrowRight, Download, ExternalLink, Music, RotateCcw } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { albums, singles, type Album, type Single } from "@/lib/content"
 import { formatReleaseDate } from "@/lib/release-date"
@@ -12,7 +12,10 @@ import { SpotifyEmbed } from "@/components/spotify-embed"
 import { SongbookScore } from "@/components/songbook-score"
 import { lyricSlug, songbookAlbumPdf, songbookSongPdf } from "@/lib/songbook-downloads"
 
-export function AlbumsSection({ mode = "all" }: { mode?: "all" | "singles" | "albums" }) {
+export function AlbumsSection({ mode = "all", singleLyricPaths }: {
+  mode?: "all" | "singles" | "albums"
+  singleLyricPaths?: Partial<Record<string, string>>
+}) {
   const { lang, tr } = useLanguage()
   const singlesPdf = mode === "singles" ? songbookAlbumPdf("singles") : undefined
   const AlbumHeading = mode === "all" ? "h2" : "h1"
@@ -39,7 +42,7 @@ export function AlbumsSection({ mode = "all" }: { mode?: "all" | "singles" | "al
 
           <div className="grid gap-8 md:grid-cols-2">
             {singles.map((single) => (
-              <SingleCard key={single.id} single={single} showSongbook={mode === "singles"} />
+              <SingleCard key={single.id} single={single} showSongbook={mode === "singles"} lyricHref={singleLyricPaths?.[single.id]} />
             ))}
           </div>
         </div>
@@ -68,7 +71,7 @@ export function AlbumsSection({ mode = "all" }: { mode?: "all" | "singles" | "al
   )
 }
 
-function SingleCard({ single, showSongbook }: { single: Single; showSongbook: boolean }) {
+function SingleCard({ single, showSongbook, lyricHref }: { single: Single; showSongbook: boolean; lyricHref?: string }) {
   const { lang, tr } = useLanguage()
   const songId = lyricSlug(single.title)
   const pdf = showSongbook ? songbookSongPdf(songId) : undefined
@@ -155,6 +158,11 @@ function SingleCard({ single, showSongbook }: { single: Single; showSongbook: bo
           <div className="mx-auto mt-6 max-w-lg">
             <SpotifyEmbed albumId={single.spotifyAlbumId} title={single.title} />
           </div>
+        )}
+        {lyricHref && (
+          <Link href={lyricHref} prefetch={false} aria-label={`Ver letra · ${single.title}`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-secondary">
+            Ver letra <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         )}
         {pdf && (
           <details className="mt-6 rounded-xl border border-border text-left">

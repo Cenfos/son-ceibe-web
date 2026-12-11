@@ -13,6 +13,7 @@ import { SongLyricsBody } from "@/components/song-lyrics-body"
 import { AlbumShare } from "@/components/album-share"
 import { lyricSlug, songbookAlbumPdf, songbookSongPdf } from "@/lib/songbook-downloads"
 import { albumPath, albumSlug } from "@/lib/album-path"
+import { lyricPath } from "@/lib/lyric-path"
 import { formatReleaseDate } from "@/lib/release-date"
 import type { Album, SongLyric } from "@/lib/content"
 
@@ -38,7 +39,28 @@ export function PublishedAlbumPage({ album, songs, otherAlbums }: { album: Album
       const id = lyricSlug(title)
       const song = songs.find(song => lyricSlug(song.title) === id)
       const pdf = hasSongbook ? songbookSongPdf(id) : undefined
-      return <li key={title} className={`min-w-0 border-b border-border ${pdf ? "md:has-[details[open]]:col-span-2" : ""}`}><details className="group"><summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden"><span className="w-6 shrink-0 text-sm tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span><h3 className="flex-1 font-serif text-xl font-semibold">{title}</h3><ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" /></summary><div className="mb-5 rounded-xl border border-[#cbd8c5] bg-[#eff5eb] px-5 py-6 text-[#101610] sm:ml-10 sm:px-8">{pdf ? <><div className="mb-6"> <a href={pdf} download className={downloadClass}><Download className="size-4" aria-hidden="true" />{lang === "gl" ? "Descargar letra con acordes (PDF)" : "Descargar letra con acordes (PDF)"}</a></div><SongbookScore id={id} title={title} /></> : song ? <><div className="mb-6"><LyricsPdfButton songs={[song]} title={song.title} /></div><SongLyricsBody song={song} /></> : <p>{lang === "gl" ? "Letra dispoñible en breve." : "Letra disponible próximamente."}</p>}</div></details></li>
+      return (
+        <li key={title} className={`min-w-0 border-b border-border ${pdf ? "md:has-[details[open]]:col-span-2" : ""}`}>
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <span className="w-6 shrink-0 text-sm tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="flex-1 font-serif text-xl font-semibold">{title}</h3>
+              <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="mb-5 rounded-xl border border-[#cbd8c5] bg-[#eff5eb] px-5 py-6 text-[#101610] sm:ml-10 sm:px-8">
+              {(pdf || song) ? (
+                <div className="mb-6 flex flex-wrap items-start gap-3">
+                  {pdf ? <a href={pdf} download className={downloadClass}><Download className="size-4" aria-hidden="true" />Descargar letra con acordes (PDF)</a> : song && <LyricsPdfButton songs={[song]} title={song.title} />}
+                  {song && <Link href={lyricPath(id)} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+                    {lang === "gl" ? "Abrir páxina da canción" : "Abrir página de la canción"}<ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>}
+                </div>
+              ) : null}
+              {pdf ? <SongbookScore id={id} title={title} /> : song ? <SongLyricsBody song={song} /> : <p>{lang === "gl" ? "Letra dispoñible en breve." : "Letra disponible próximamente."}</p>}
+            </div>
+          </details>
+        </li>
+      )
     })}</ol></div></section>
     <section className="mx-auto max-w-6xl px-4 py-14 md:px-6"><h2 className="font-serif text-2xl font-semibold">{lang === "gl" ? "Máis música de Son Ceibe" : "Más música de Son Ceibe"}</h2><div className="mt-6 grid gap-5 sm:grid-cols-2">{otherAlbums.map(other => <Link key={other.id} href={albumPath(other)} className="flex items-center gap-5 rounded-xl border border-border bg-card p-4 hover:bg-secondary"><Image src={other.cover} alt={other.title} width={160} height={160} className="size-24 shrink-0 rounded-lg object-cover" /><span className="flex-1 font-serif text-xl font-semibold">{other.title}</span><ArrowRight className="size-5 shrink-0" /></Link>)}</div></section>
   </>
