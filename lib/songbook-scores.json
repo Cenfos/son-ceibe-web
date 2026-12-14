@@ -1,4 +1,596 @@
 {
+  "no-rio-da-vida": {
+    "guide": [
+      [
+        "Acompañamento orientativo da gravación · Sol maior (G) · Sen capo"
+      ],
+      [
+        "Intro e interludio   ",
+        "G – D – Em – C"
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Intro",
+        "lines": [
+          {
+            "text": "| G | D | Em | C | × 2",
+            "kind": "sequence"
+          }
+        ]
+      },
+      {
+        "title": "Estrofa 1",
+        "lines": [
+          {
+            "text": "Busca o río o seu camiño,",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "fai do tempo un agarimo,",
+            "chords": [
+              [
+                16,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "pois non loita contra as pedras,",
+            "chords": [
+              [
+                25,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "prefire facerlles as beiras.",
+            "chords": [
+              [
+                8,
+                "C"
+              ],
+              [
+                21,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "Como te reflicte o río,",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "se estás preto coma un fío,",
+            "chords": [
+              [
+                23,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "te ves no espello do tempo,",
+            "chords": [
+              [
+                21,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "como baixa ese arrecendo.",
+            "chords": [
+              [
+                5,
+                "C"
+              ],
+              [
+                15,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Retrouso",
+        "lines": [
+          {
+            "text": "E o río leva, leva",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "o que fun e o que serei,",
+            "chords": [
+              [
+                18,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "eu camiño á súa beira",
+            "chords": [
+              [
+                16,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "sen saber moi ben por que.",
+            "chords": [
+              [
+                18,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "Pois son as cousas da vida",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "que no río podes ver:",
+            "chords": [
+              [
+                11,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "sempre avanza por diante,",
+            "chords": [
+              [
+                18,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "nunca o ves retroceder.",
+            "chords": [
+              [
+                0,
+                "C"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Interludio",
+        "lines": [
+          {
+            "text": "| G | D | Em | C |",
+            "kind": "sequence"
+          }
+        ]
+      },
+      {
+        "title": "Estrofa 2",
+        "lines": [
+          {
+            "text": "E se plantas unha pedra,",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                18,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "algo medra baixo dela,"
+          },
+          {
+            "text": "pois o río non ten présa,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                19,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "non agardes, non o esquezas.",
+            "chords": [
+              [
+                4,
+                "C"
+              ],
+              [
+                19,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "Foi o río dunha vida,",
+            "chords": [
+              [
+                16,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "gatexando polas beiras,",
+            "chords": [
+              [
+                16,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "foi por onde o río corre",
+            "chords": [
+              [
+                19,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "que a vida soa rumores.",
+            "chords": [
+              [
+                11,
+                "C"
+              ],
+              [
+                15,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Retrouso",
+        "lines": [
+          {
+            "text": "E o río leva, leva",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "o que fun e o que serei,",
+            "chords": [
+              [
+                18,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "eu camiño á súa beira",
+            "chords": [
+              [
+                16,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "sen saber moi ben por que.",
+            "chords": [
+              [
+                18,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "Pois son as cousas da vida",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "que no río podes ver:",
+            "chords": [
+              [
+                11,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "sempre avanza por diante,",
+            "chords": [
+              [
+                18,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "nunca o ves retroceder."
+          }
+        ]
+      },
+      {
+        "title": "Ponte",
+        "lines": [
+          {
+            "text": "Foi latexo de corrente,",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "foi un peixe fronte a fronte,"
+          },
+          {
+            "text": "foi unha anguía pequena",
+            "chords": [
+              [
+                0,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "agochada tras as pedras."
+          },
+          {
+            "text": "E se un día ese arrecendo"
+          },
+          {
+            "text": "dun amor que levas dentro",
+            "chords": [
+              [
+                0,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "faite lembrar daquel río,",
+            "chords": [
+              [
+                0,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "do que foi e o que vai sendo.",
+            "chords": [
+              [
+                23,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Retrouso final",
+        "lines": [
+          {
+            "text": "E o río leva, leva",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                8,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "o que fun e o que serei,"
+          },
+          {
+            "text": "eu camiño á súa beira"
+          },
+          {
+            "text": "sen saber moi ben por que."
+          },
+          {
+            "text": "Pois son as cousas da vida",
+            "chords": [
+              [
+                22,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "que no río podes ver:",
+            "chords": [
+              [
+                7,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "sempre avanza por diante,",
+            "chords": [
+              [
+                7,
+                "D"
+              ],
+              [
+                18,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "nunca o ves retroceder."
+          }
+        ]
+      },
+      {
+        "title": "Final",
+        "lines": [
+          {
+            "text": "Son os praceres da vida,",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "vendo o río florecer!"
+          },
+          {
+            "text": "As migallas dun camiño,",
+            "chords": [
+              [
+                0,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "pero o río a percorrer!",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                13,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "Son as morriñas que un leva,",
+            "chords": [
+              [
+                23,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "son amores xunto a el!"
+          },
+          {
+            "text": "Son as fervenzas cos mouchos,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                21,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "miradas a flor de pel!!!",
+            "chords": [
+              [
+                10,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "miradas a flor de pel!!!",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                10,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "miradas a flor de pel!!!",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                10,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "miradas a flor de pel!!!",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                10,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Coda instrumental",
+        "lines": [
+          {
+            "text": "| Em | C | G | D | Em | C |",
+            "kind": "sequence"
+          }
+        ]
+      }
+    ]
+  },
   "no-puzle-da-vida": {
     "guide": [
       [

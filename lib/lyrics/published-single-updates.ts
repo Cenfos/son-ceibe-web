@@ -27,7 +27,7 @@ export const publishedSingleUpdates: SongLyric[] = [
     album: "Singles",
     collections: ["Singles"],
     lyricsFormat: "plain",
-    hasChords: false,
+    hasChords: true,
     lyrics: `[Verse 1]
 
 Busca o río o seu camiño,

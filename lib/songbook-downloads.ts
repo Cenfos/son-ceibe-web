@@ -40,7 +40,7 @@ const songbookSongs: Record<string, string[]> = {
     "toda-a-terra-no-cantar",
     "o-pobre-cinchador",
   ],
-  singles: ["voa-ceibe-ti-gaivota"],
+  singles: ["no-rio-da-vida", "voa-ceibe-ti-gaivota"],
 }
 
 export function lyricSlug(title: string) {
