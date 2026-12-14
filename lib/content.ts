@@ -146,10 +146,12 @@ export type Single = {
   releaseDate: string // ISO YYYY-MM-DD; fecha oficial de publicación
   spotifyAlbumId: string
   cover: string
+  featureOnHome?: boolean
   tracklist?: string[]
   description: Record<Lang, string>
   links: {
     spotify?: string
+    youtubeMusic?: string
     appleMusic?: string
     youtube?: string
     bandcamp?: string
@@ -157,6 +159,24 @@ export type Single = {
 }
 
 const singleEntries: Single[] = [
+  {
+    id: "single-7",
+    releaseDate: "2026-12-12",
+    title: "No río da vida!",
+    year: "2026",
+    spotifyAlbumId: "2AbXnYqBUCgCKPMjzX4KR3",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273e2facc282feddd5bdfc2a2e4",
+    featureOnHome: false,
+    tracklist: ["No río da vida!"],
+    description: {
+      gl: "Single de Son Ceibe publicado o 12 de decembro de 2026. Xa dispoñible en Spotify e YouTube Music.",
+      es: "Single de Son Ceibe publicado el 12 de diciembre de 2026. Ya disponible en Spotify y YouTube Music.",
+    },
+    links: {
+      spotify: "https://open.spotify.com/intl-es/album/2AbXnYqBUCgCKPMjzX4KR3",
+      youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_nmNbIWVNH04BcJ1_eoEKNX7zB6HikeNZU",
+    },
+  },
 {
   "id": "single-6",
   "title": "Desta terra foi a voz",
@@ -284,7 +304,7 @@ export const albums = [...albumEntries].sort(newestFirst)
 export const singles = [...singleEntries].sort(newestFirst)
 export const featuredRelease = [
   ...albums.map(album => ({ ...album, kind: "album" as const })),
-  ...singles.map(single => ({ ...single, kind: "single" as const })),
+  ...singles.filter(single => single.featureOnHome !== false).map(single => ({ ...single, kind: "single" as const })),
 ].sort(newestFirst)[0]
 
 export type Video = {

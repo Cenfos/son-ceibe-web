@@ -22,4 +22,98 @@ export const publishedSingleUpdates: SongLyric[] = [
     "lyricsFormat": "plain",
     "hasChords": false
   }
+  {
+    title: "No río da vida!",
+    album: "Singles",
+    collections: ["Singles"],
+    lyricsFormat: "plain",
+    hasChords: false,
+    lyrics: `[Verse 1]
+
+Busca o río o seu camiño,
+fai do tempo un agarimo,
+pois non loita contra as pedras,
+prefire facerlles as beiras.
+
+Como te reflicte o río,
+se estás preto coma un fío,
+te ves no espello do tempo,
+como baixa ese arrecendo.
+
+[Chorus]
+
+E o río leva, leva
+o que fun e o que serei,
+eu camiño á súa beira
+sen saber moi ben por que.
+
+Pois son as cousas da vida
+que no río podes ver:
+sempre avanza por diante,
+nunca o ves retroceder.
+
+[Verse 2]
+
+E se plantas unha pedra,
+algo medra baixo dela,
+pois o río non ten présa,
+non agardes, non o esquezas.
+
+Foi o río dunha vida,
+gatexando polas beiras,
+foi por onde o río corre
+que a vida soa rumores.
+
+[Chorus]
+
+E o río leva, leva
+o que fun e o que serei,
+eu camiño á súa beira
+sen saber moi ben por que.
+
+Pois son as cousas da vida
+que no río podes ver:
+sempre avanza por diante,
+nunca o ves retroceder.
+
+[Bridge]
+
+Foi latexo de corrente,
+foi un peixe fronte a fronte,
+foi unha anguía pequena
+agochada tras as pedras.
+
+E se un día ese arrecendo
+dun amor que levas dentro
+faite lembrar daquel río,
+do que foi e o que vai sendo.
+
+[Chorus]
+
+E o río leva, leva
+o que fun e o que serei,
+eu camiño á súa beira
+sen saber moi ben por que.
+
+Pois son as cousas da vida
+que no río podes ver:
+sempre avanza por diante,
+nunca o ves retroceder.
+
+[Outro]
+
+Son os praceres da vida,
+vendo o río florecer!
+As migallas dun camiño,
+pero o río a percorrer!
+
+Son as morriñas que un leva,
+son amores xunto a el!
+Son as fervenzas cos mouchos,
+miradas a flor de pel!!!
+
+miradas a flor de pel!!!
+miradas a flor de pel!!!
+miradas a flor de pel!!!`,
+  },
 ]
