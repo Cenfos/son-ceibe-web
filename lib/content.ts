@@ -152,6 +152,7 @@ export type Single = {
   links: {
     spotify?: string
     youtubeMusic?: string
+    amazonMusic?: string
     appleMusic?: string
     youtube?: string
     bandcamp?: string
@@ -169,12 +170,14 @@ const singleEntries: Single[] = [
     featureOnHome: false,
     tracklist: ["Chiscos de Amor!"],
     description: {
-      gl: "Unha canción sobre eses pequenos instantes nos que agroma o amor. Xa dispoñible en Spotify e YouTube Music.",
-      es: "Una canción sobre esos pequeños instantes en los que nace el amor. Ya disponible en Spotify y YouTube Music.",
+      gl: "Unha canción sobre eses pequenos instantes nos que agroma o amor. Xa dispoñible en Spotify, YouTube Music, Amazon Music e Apple Music.",
+      es: "Una canción sobre esos pequeños instantes en los que nace el amor. Ya disponible en Spotify, YouTube Music, Amazon Music y Apple Music.",
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/4PHY8fKr3kophwcmFeHS2C",
       youtubeMusic: "https://music.youtube.com/watch?v=dqCeQWT3b8I&list=OLAK5uy_l1ri7H-nhSmGIpkx6DK_UN6xr7guqfNGM",
+      amazonMusic: "https://music.amazon.es/albums/B0HTZT7V2N",
+      appleMusic: "https://music.apple.com/es/album/chiscos-de-amor-single/6843447762",
     },
   },
   {
@@ -187,12 +190,14 @@ const singleEntries: Single[] = [
     featureOnHome: false,
     tracklist: ["No río da vida!"],
     description: {
-      gl: "Single de Son Ceibe publicado o 12 de decembro de 2026. Xa dispoñible en Spotify e YouTube Music.",
-      es: "Single de Son Ceibe publicado el 12 de diciembre de 2026. Ya disponible en Spotify y YouTube Music.",
+      gl: "Single de Son Ceibe publicado o 12 de decembro de 2026. Xa dispoñible en Spotify, YouTube Music, Amazon Music e Apple Music.",
+      es: "Single de Son Ceibe publicado el 12 de diciembre de 2026. Ya disponible en Spotify, YouTube Music, Amazon Music y Apple Music.",
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/2AbXnYqBUCgCKPMjzX4KR3",
       youtubeMusic: "https://music.youtube.com/playlist?list=OLAK5uy_nmNbIWVNH04BcJ1_eoEKNX7zB6HikeNZU",
+      amazonMusic: "https://music.amazon.es/albums/B0HTZV7DR7",
+      appleMusic: "https://music.apple.com/es/album/no-r%C3%ADo-da-vida-single/6843458309",
     },
   },
 {

@@ -79,6 +79,7 @@ function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string 
   const platforms = [
     { key: "spotify", label: "Spotify", url: single.links.spotify },
     { key: "youtubeMusic", label: "YouTube Music", url: single.links.youtubeMusic },
+    { key: "amazonMusic", label: "Amazon Music", url: single.links.amazonMusic },
     { key: "appleMusic", label: "Apple Music", url: single.links.appleMusic },
     { key: "youtube", label: "YouTube", url: single.links.youtube },
     { key: "bandcamp", label: "Bandcamp", url: single.links.bandcamp },
