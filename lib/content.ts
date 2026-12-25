@@ -216,6 +216,7 @@ const singleEntries: Single[] = [
   },
   "links": {
     "spotify": "https://open.spotify.com/intl-es/album/2GJUUKrdWsTjewldBE58dK",
+    "youtubeMusic": "https://music.youtube.com/watch?v=F5bI62WVBUA",
     "amazonMusic": "https://music.amazon.es/albums/B0HLXTCWMB",
     "appleMusic": "https://music.apple.com/es/album/desta-terra-foi-a-voz-single/6819299925"
   }
@@ -236,6 +237,7 @@ const singleEntries: Single[] = [
   },
   "links": {
     "spotify": "https://open.spotify.com/intl-es/album/4rowfcO6ABGT6U5kiBSSjt",
+    "youtubeMusic": "https://music.youtube.com/watch?v=GLo0L18WXGw",
     "amazonMusic": "https://music.amazon.es/albums/B0HLXY5ZGM",
     "appleMusic": "https://music.apple.com/es/album/no-puzle-da-vida-single/6819289728"
   }
@@ -254,6 +256,7 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/5B35ycmkjTikR6S2GppIEB",
+      youtubeMusic: "https://music.youtube.com/watch?v=-Y72vtAg6Is",
       amazonMusic: "https://music.amazon.es/albums/B0HJ41ZPXR",
       appleMusic: "https://music.apple.com/es/album/as-d%C3%BAas-mar%C3%ADas-single/6809547850",
       youtube: "",
@@ -274,6 +277,7 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/5HCsU499k7lw9F1Jvcf8bV",
+      youtubeMusic: "https://music.youtube.com/watch?v=TtIuTFQ5piM",
       amazonMusic: "https://music.amazon.es/albums/B0H6BPJ3K7",
       appleMusic: "https://music.apple.com/es/album/as-mulleres-da-terra-single/6783500685",
       youtube: "",
@@ -294,6 +298,7 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/3LQUfdcwwnVUx51MVOheQv",
+      youtubeMusic: "https://music.youtube.com/watch?v=ydW2HceBap4",
       amazonMusic: "https://music.amazon.es/albums/B0HBCDH33V",
       appleMusic: "https://music.apple.com/es/album/voa-ceibe-ti-gaivota-single/6794323860",
       youtube: "",
@@ -314,6 +319,7 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/48hyDXKXEDkj22TtJ5KNTX",
+      youtubeMusic: "https://music.youtube.com/watch?v=nlDUxxNg1H0",
       amazonMusic: "https://music.amazon.es/albums/B0HDPKT4VT",
       appleMusic: "https://music.apple.com/es/album/a-mi%C3%B1a-terra-chama-single/6799948944",
       youtube: "",

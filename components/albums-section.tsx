@@ -88,18 +88,13 @@ function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string 
   return (
     <article id={single.id} className={`min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm ${pdf ? "md:has-[details[open]]:col-span-2" : ""}`}>
       {/* Imagen arriba, centrada y con tamaño máximo */}
-      <div className="relative mx-auto max-w-sm overflow-hidden">
+      <div className="mx-auto max-w-sm overflow-hidden">
         <img
           src={single.cover || "/placeholder.svg"}
           alt={`Portada do single ${single.title} de Son Ceibe`}
           loading="lazy"
           className="aspect-square w-full object-cover"
         />
-        {single.year ? (
-          <span className="absolute left-4 top-4 rounded-full bg-background/85 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur">
-            {single.year}
-          </span>
-        ) : null}
       </div>
 
       {/* Contenido abajo, centrado */}
