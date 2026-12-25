@@ -211,11 +211,13 @@ const singleEntries: Single[] = [
     "Desta terra foi a voz"
   ],
   "description": {
-    "gl": "Single de Son Ceibe publicado o 17 de outubro de 2026. Xa dispoñible en Spotify.",
-    "es": "Single de Son Ceibe publicado el 17 de octubre de 2026. Ya disponible en Spotify."
+    "gl": "Single de Son Ceibe publicado o 17 de outubro de 2026. Xa dispoñible en Spotify, Amazon Music e Apple Music.",
+    "es": "Single de Son Ceibe publicado el 17 de octubre de 2026. Ya disponible en Spotify, Amazon Music y Apple Music."
   },
   "links": {
-    "spotify": "https://open.spotify.com/intl-es/album/2GJUUKrdWsTjewldBE58dK"
+    "spotify": "https://open.spotify.com/intl-es/album/2GJUUKrdWsTjewldBE58dK",
+    "amazonMusic": "https://music.amazon.es/albums/B0HLXTCWMB",
+    "appleMusic": "https://music.apple.com/es/album/desta-terra-foi-a-voz-single/6819299925"
   }
 },
 {
@@ -229,11 +231,13 @@ const singleEntries: Single[] = [
     "No puzle da vida!"
   ],
   "description": {
-    "gl": "Single de Son Ceibe publicado o 10 de outubro de 2026. Xa dispoñible en Spotify.",
-    "es": "Single de Son Ceibe publicado el 10 de octubre de 2026. Ya disponible en Spotify."
+    "gl": "Single de Son Ceibe publicado o 10 de outubro de 2026. Xa dispoñible en Spotify, Amazon Music e Apple Music.",
+    "es": "Single de Son Ceibe publicado el 10 de octubre de 2026. Ya disponible en Spotify, Amazon Music y Apple Music."
   },
   "links": {
-    "spotify": "https://open.spotify.com/intl-es/album/4rowfcO6ABGT6U5kiBSSjt"
+    "spotify": "https://open.spotify.com/intl-es/album/4rowfcO6ABGT6U5kiBSSjt",
+    "amazonMusic": "https://music.amazon.es/albums/B0HLXY5ZGM",
+    "appleMusic": "https://music.apple.com/es/album/no-puzle-da-vida-single/6819289728"
   }
 },
   {
@@ -250,7 +254,8 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/5B35ycmkjTikR6S2GppIEB",
-      appleMusic: "",
+      amazonMusic: "https://music.amazon.es/albums/B0HJ41ZPXR",
+      appleMusic: "https://music.apple.com/es/album/as-d%C3%BAas-mar%C3%ADas-single/6809547850",
       youtube: "",
       bandcamp: "",
     },
@@ -269,7 +274,8 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/5HCsU499k7lw9F1Jvcf8bV",
-      appleMusic: "",
+      amazonMusic: "https://music.amazon.es/albums/B0H6BPJ3K7",
+      appleMusic: "https://music.apple.com/es/album/as-mulleres-da-terra-single/6783500685",
       youtube: "",
       bandcamp: "",
     },
@@ -288,7 +294,8 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/3LQUfdcwwnVUx51MVOheQv",
-      appleMusic: "",
+      amazonMusic: "https://music.amazon.es/albums/B0HBCDH33V",
+      appleMusic: "https://music.apple.com/es/album/voa-ceibe-ti-gaivota-single/6794323860",
       youtube: "",
       bandcamp: "",
     },
@@ -307,7 +314,8 @@ const singleEntries: Single[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/48hyDXKXEDkj22TtJ5KNTX",
-      appleMusic: "",
+      amazonMusic: "https://music.amazon.es/albums/B0HDPKT4VT",
+      appleMusic: "https://music.apple.com/es/album/a-mi%C3%B1a-terra-chama-single/6799948944",
       youtube: "",
       bandcamp: "",
     },
