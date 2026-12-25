@@ -42,7 +42,7 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
 
           <div className="grid gap-8 md:grid-cols-2">
             {singles.map((single) => (
-              <SingleCard key={single.id} single={single} showSongbook={mode === "singles"} lyricHref={singleLyricPaths?.[single.id]} />
+              <SingleCard key={single.id} single={single} lyricHref={singleLyricPaths?.[single.id]} />
             ))}
           </div>
         </div>
@@ -71,10 +71,10 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
   )
 }
 
-function SingleCard({ single, showSongbook, lyricHref }: { single: Single; showSongbook: boolean; lyricHref?: string }) {
+function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string }) {
   const { lang, tr } = useLanguage()
   const songId = lyricSlug(single.title)
-  const pdf = showSongbook ? songbookSongPdf(songId) : undefined
+  const pdf = songbookSongPdf(songId)
 
   const platforms = [
     { key: "spotify", label: "Spotify", url: single.links.spotify },
@@ -160,7 +160,7 @@ function SingleCard({ single, showSongbook, lyricHref }: { single: Single; showS
             <SpotifyEmbed albumId={single.spotifyAlbumId} title={single.title} />
           </div>
         )}
-        {lyricHref && (
+        {!pdf && lyricHref && (
           <Link href={lyricHref} prefetch={false} aria-label={`Ver letra · ${single.title}`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-secondary">
             Ver letra <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
@@ -168,12 +168,12 @@ function SingleCard({ single, showSongbook, lyricHref }: { single: Single; showS
         {pdf && (
           <details className="mt-6 rounded-xl border border-border text-left">
             <summary className="cursor-pointer px-4 py-3 text-sm font-semibold">
-              {lang === "gl" ? "Ver letra con acordes" : "Ver letra con acordes"}
+              Ver letra con acordes
             </summary>
             <div className="rounded-b-xl bg-[#eff5eb] p-4 text-[#101610] sm:p-6">
               <a href={pdf} download className="mb-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline">
                 <Download className="size-4" aria-hidden="true" />
-                {lang === "gl" ? "Descargar letra con acordes (PDF)" : "Descargar letra con acordes (PDF)"}
+                Descargar letra con acordes (PDF)
               </a>
               <SongbookScore id={songId} title={single.title} />
             </div>

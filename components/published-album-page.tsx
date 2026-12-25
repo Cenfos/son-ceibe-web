@@ -44,14 +44,17 @@ export function PublishedAlbumPage({ album, songs, otherAlbums }: { album: Album
           <details className="group">
             <summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden">
               <span className="w-6 shrink-0 text-sm tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="flex-1 font-serif text-xl font-semibold">{title}</h3>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-serif text-xl font-semibold">{title}</h3>
+                {pdf && <span className="mt-1 block text-xs font-medium text-muted-foreground">Ver letra con acordes</span>}
+              </div>
               <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
             </summary>
             <div className="mb-5 rounded-xl border border-[#cbd8c5] bg-[#eff5eb] px-5 py-6 text-[#101610] sm:ml-10 sm:px-8">
               {(pdf || song) ? (
                 <div className="mb-6 flex flex-wrap items-start gap-3">
                   {pdf ? <a href={pdf} download className={downloadClass}><Download className="size-4" aria-hidden="true" />Descargar letra con acordes (PDF)</a> : song && <LyricsPdfButton songs={[song]} title={song.title} />}
-                  {song && <Link href={lyricPath(id)} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+                  {!pdf && song && <Link href={lyricPath(id)} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
                     {lang === "gl" ? "Abrir páxina da canción" : "Abrir página de la canción"}<ArrowRight className="size-4" aria-hidden="true" />
                   </Link>}
                 </div>
