@@ -190,7 +190,7 @@ function AlbumCard({ album }: { album: Album }) {
 
       {/* Info */}
       <div>
-        <h3 className="font-serif text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+        <h3 className="font-album text-3xl text-accent md:text-4xl">
           {album.title}
         </h3>
         <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">

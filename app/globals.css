@@ -4,9 +4,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: 'Uncial Antiqua';
+  src: url('/fonts/uncial-antiqua-latin-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
+  --font-album: 'Uncial Antiqua', Georgia, serif;
 }
 
 @theme inline {
