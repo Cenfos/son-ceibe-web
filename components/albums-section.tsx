@@ -72,7 +72,7 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
 }
 
 function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string }) {
-  const { lang, tr } = useLanguage()
+  const { lang } = useLanguage()
   const songId = lyricSlug(single.title)
   const pdf = songbookSongPdf(songId)
 
@@ -108,24 +108,19 @@ function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string 
         <time dateTime={single.releaseDate} className="mt-3 block text-sm text-muted-foreground">{formatReleaseDate(single.releaseDate, lang)}</time>
 
         {platforms.length > 0 && (
-          <div className="mx-auto mt-6 max-w-md">
-            <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              {tr.music.platforms}
-            </h4>
-            <div className="flex flex-wrap justify-center gap-2">
-              {platforms.map((p) => (
-                <a
-                  key={p.key}
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
-                >
-                  <ExternalLink className="size-3" />
-                  {p.label}
-                </a>
-              ))}
-            </div>
+          <div className="mx-auto mt-6 flex max-w-md flex-wrap justify-center gap-2">
+            {platforms.map((p) => (
+              <a
+                key={p.key}
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+              >
+                <ExternalLink className="size-3" />
+                {p.label}
+              </a>
+            ))}
           </div>
         )}
 
