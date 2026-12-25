@@ -13,6 +13,7 @@ import type { SongLyric } from "@/lib/lyrics/types"
 type SongLyricPageProps = {
   id: string
   song: SongLyric
+  isSingle: boolean
   hasChords: boolean
   hasScore: boolean
   pdfHref?: string
@@ -39,7 +40,7 @@ const labels = {
   },
 }
 
-export function SongLyricPage({ id, song, hasChords, hasScore, pdfHref, albumName, albumPath, listenHref, listenKind }: SongLyricPageProps) {
+export function SongLyricPage({ id, song, isSingle, hasChords, hasScore, pdfHref, albumName, albumPath, listenHref, listenKind }: SongLyricPageProps) {
   const { lang } = useLanguage()
   const text = labels[lang]
   const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null)
@@ -59,7 +60,7 @@ export function SongLyricPage({ id, song, hasChords, hasScore, pdfHref, albumNam
         <ArrowLeft className="size-4" aria-hidden="true" />{text.back}
       </Link>
       <header className="mb-7 mt-4">
-        <h1 className="text-balance font-serif text-4xl font-semibold leading-tight md:text-5xl">{song.title}</h1>
+        <h1 className={"text-balance text-4xl leading-tight md:text-5xl " + (isSingle ? "font-uncial text-accent" : "font-serif font-semibold")}>{song.title}</h1>
         <p className="mt-3 text-muted-foreground">
           Son Ceibe · {albumPath ? <Link href={albumPath} className="underline underline-offset-4 hover:text-foreground">{albumName}</Link> : albumName}
         </p>

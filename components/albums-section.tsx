@@ -26,10 +26,10 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
         {/* Singles */}
         {mode !== "albums" && <div className={mode === "all" ? "mb-20" : ""}>
           <div className="mb-14 max-w-2xl">
-            <h1 className="text-balance font-serif text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+            <h1 className="text-balance font-uncial text-4xl text-accent md:text-5xl">
               {tr.music.singlesTitle}
             </h1>
-            <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-pretty font-uncial text-2xl leading-snug text-accent">
               {tr.music.singlesSubtitle}
             </p>
             {singlesPdf && (
@@ -52,10 +52,10 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
         {mode !== "singles" && <>
         {/* Discos */}
         <div className="mb-14 max-w-2xl">
-          <AlbumHeading className="text-balance font-serif text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+          <AlbumHeading className="text-balance font-uncial text-4xl text-accent md:text-5xl">
             {tr.music.title}
           </AlbumHeading>
-          <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-pretty font-uncial text-2xl leading-snug text-accent">
             {tr.music.subtitle}
           </p>
         </div>
@@ -99,7 +99,7 @@ function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string 
 
       {/* Contenido abajo, centrado */}
       <div className="p-6 text-center md:p-8">
-        <h3 className="font-serif text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+        <h3 className="text-balance font-uncial text-2xl text-accent md:text-3xl">
           {single.title}
         </h3>
         <p className="mx-auto mt-3 max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
@@ -190,7 +190,7 @@ function AlbumCard({ album }: { album: Album }) {
 
       {/* Info */}
       <div>
-        <h3 className="font-album text-3xl text-accent md:text-4xl">
+        <h3 className="font-uncial text-3xl text-accent md:text-4xl">
           {album.title}
         </h3>
         <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">

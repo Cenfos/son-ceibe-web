@@ -23,7 +23,7 @@ export function HomeHighlights() {
         <Image src={release.cover} alt="" width={560} height={560} className="mx-auto w-full max-w-[280px] rounded-2xl object-cover shadow" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{release.kind === "album" ? (lang === "gl" ? "Novo disco · Xa dispoñible" : "Nuevo disco · Ya disponible") : tr.home.single}</p>
-          <h2 className={"mt-3 text-3xl md:text-4xl " + (release.kind === "album" ? "font-album text-accent" : "font-serif font-semibold")}>{release.title}</h2>
+          <h2 className="mt-3 font-uncial text-3xl text-accent md:text-4xl">{release.title}</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{release.description[lang]}</p>
           <time dateTime={release.releaseDate} className="mt-3 block text-sm text-muted-foreground">{formatReleaseDate(release.releaseDate, lang)}</time>
           {release.kind === "album" ? (
@@ -57,7 +57,7 @@ export function HomeHighlights() {
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
           {latestSingles.map(single => <Link key={single.id} href={`/singles#${single.id}`} className="group">
             <img src={single.cover} alt={single.title} loading="lazy" decoding="async" className="aspect-square w-full rounded-xl object-cover shadow-sm transition-transform group-hover:scale-[1.02]" />
-            <h3 className="mt-3 font-serif text-lg font-semibold group-hover:underline">{single.title}</h3>
+            <h3 className="mt-3 text-balance font-uncial text-2xl leading-tight text-accent group-hover:underline">{single.title}</h3>
             <time dateTime={single.releaseDate} className="mt-1 block text-sm text-muted-foreground">{formatReleaseDate(single.releaseDate, lang)}</time>
           </Link>)}
         </div>
@@ -76,7 +76,7 @@ export function HomeHighlights() {
             </Link>
             <div className="p-6 md:p-8">
               <time dateTime={album.releaseDate} className="text-sm text-muted-foreground">{formatReleaseDate(album.releaseDate, lang)}</time>
-              <h3 className="mt-2 font-album text-2xl text-accent md:text-3xl"><Link href={albumPath(album)} className="hover:underline">{album.title}</Link></h3>
+              <h3 className="mt-2 font-uncial text-2xl text-accent md:text-3xl"><Link href={albumPath(album)} className="hover:underline">{album.title}</Link></h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{album.description[lang]}</p>
               <div className="mt-6"><SpotifyEmbed albumId={album.spotifyAlbumId} title={album.title} /></div>
               <div className="mt-4"><AlbumPlatformLinks album={album} /></div>
