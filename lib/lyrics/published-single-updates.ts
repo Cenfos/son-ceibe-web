@@ -3,6 +3,100 @@ import type { SongLyric } from "./types"
 
 export const publishedSingleUpdates: SongLyric[] = [
   {
+    title: "Chiscos de Amor!",
+    album: "Singles",
+    collections: ["Singles"],
+    lyrics: `[Estrofa 1]
+Mañanciña espertabas,
+chisco de café tomabas,
+nese intre alviscabas,
+cheiro da praia mollada.
+
+Era un chisco o que levaba,
+tan só un chisco lle faltaba,
+pois hai veces nesta vida
+que nun intre, quen sabía!
+
+Ás veces chiscos de amor,
+outras foron, mal humor,
+mais cun chisco de lembranzas
+ben que albergas añoranzas.
+
+[Retrouso]
+Foi cun chisco dun sorriso
+cando a súa vida tornou,
+pois naquel intre o agarimo
+foi onde o amor se atopou!
+
+Foron moitas as caricias
+e nun intre alí quedou,
+e ao carón do chisco o tempo
+esa noite parou.
+
+[Ponte]
+Xa non pensabas nas bágoas
+naquela vella estación,
+pois sabías para sempre
+que cun chisco o amor quedou.
+
+E aínda que partiras lonxe,
+nas túas cartas se tornaron
+amores dun chisco que hoxe
+afincados aínda son.
+
+[Retrouso]
+Foi cun chisco dun sorriso
+cando a súa vida tornou,
+pois naquel intre o agarimo
+foi onde o amor se atopou!
+
+Foron moitas as caricias
+e nun intre alí quedou,
+e ao carón do chisco o tempo
+esa noite parou.
+
+[Estrofa 2]
+Foron cartas dun verán
+que nos puidemos mandar,
+porque o espazo alberga o tempo
+antes de voltar xuntar.
+
+E por fin chegou o día
+en que te volvín mirar
+cun sorriso de alegría.
+Que máis se pode agardar?
+
+[Ponte]
+Fomos tolos, fomos ceibes,
+fomos quen de perdoar,
+fomos xuntanza sen filtros,
+eu só pido unha vez máis.
+
+[Retrouso]
+Foi cun chisco dun sorriso
+cando a súa vida tornou,
+pois naquel intre o agarimo
+foi onde o amor se atopou!
+
+Foron moitas as caricias
+e nun intre ali quedou,
+e ao carón do chisco o tempo
+esa noite parou.
+
+[Peche acústico]
+E xa cando pasan os anos,
+o amor dun chisco afincou,
+lúa nova e crecente,
+lúa chea xa chegou!
+
+Pois hai cousas nesta vida,
+ti non perdas a ocasión,
+pois quen sabe se nun intre…
+quédate… foi a razón!`,
+    lyricsFormat: "plain",
+    hasChords: false,
+  },
+  {
     "title": "No puzle da vida!",
     "album": "Singles",
     "collections": [

@@ -160,6 +160,24 @@ export type Single = {
 
 const singleEntries: Single[] = [
   {
+    id: "single-8",
+    releaseDate: "2026-12-24",
+    title: "Chiscos de Amor!",
+    year: "2026",
+    spotifyAlbumId: "4PHY8fKr3kophwcmFeHS2C",
+    cover: "/albums/chiscos-de-amor.jpg",
+    featureOnHome: false,
+    tracklist: ["Chiscos de Amor!"],
+    description: {
+      gl: "Unha canción sobre eses pequenos instantes nos que agroma o amor. Xa dispoñible en Spotify e YouTube Music.",
+      es: "Una canción sobre esos pequeños instantes en los que nace el amor. Ya disponible en Spotify y YouTube Music.",
+    },
+    links: {
+      spotify: "https://open.spotify.com/intl-es/album/4PHY8fKr3kophwcmFeHS2C",
+      youtubeMusic: "https://music.youtube.com/watch?v=dqCeQWT3b8I&list=OLAK5uy_l1ri7H-nhSmGIpkx6DK_UN6xr7guqfNGM",
+    },
+  },
+  {
     id: "single-7",
     releaseDate: "2026-12-12",
     title: "No río da vida!",
