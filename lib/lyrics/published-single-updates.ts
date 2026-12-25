@@ -94,7 +94,7 @@ ti non perdas a ocasión,
 pois quen sabe se nun intre…
 quédate… foi a razón!`,
     lyricsFormat: "plain",
-    hasChords: false,
+    hasChords: true,
   },
   {
     "title": "No puzle da vida!",

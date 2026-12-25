@@ -16328,5 +16328,1009 @@
         ]
       }
     ]
+  },
+  "chiscos-de-amor": {
+    "guide": [
+      [
+        "Acompañamento orientativo da gravación · Sol maior (G) · Sen capo"
+      ],
+      [
+        "Acordes   ",
+        "G – D – Em – Bm – C – Am"
+      ]
+    ],
+    "sections": [
+      {
+        "title": "Intro",
+        "lines": [
+          {
+            "text": "G – Em – C – G – D",
+            "kind": "sequence"
+          }
+        ]
+      },
+      {
+        "title": "Estrofa 1",
+        "lines": [
+          {
+            "text": "Mañanciña espertabas,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                10,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "chisco de café tomabas,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                15,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "nese intre alviscabas,",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                11,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "cheiro da praia mollada.",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                16,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "Era un chisco o que levaba,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                20,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "tan só un chisco lle faltaba,",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                21,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "pois hai veces nesta vida",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                21,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "que nun intre, quen sabía!",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                15,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "Ás veces chiscos de amor,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                9,
+                "C"
+              ],
+              [
+                20,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "outras foron, mal humor,",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "mais cun chisco de lembranzas",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                9,
+                "C"
+              ],
+              [
+                19,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "ben que albergas añoranzas.",
+            "chords": [
+              [
+                0,
+                "Am"
+              ],
+              [
+                17,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Retrouso",
+        "lines": [
+          {
+            "text": "Foi cun chisco dun sorriso",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                19,
+                "Am"
+              ]
+            ]
+          },
+          {
+            "text": "cando a súa vida tornou,",
+            "chords": [
+              [
+                0,
+                "Am"
+              ],
+              [
+                12,
+                "Em"
+              ],
+              [
+                17,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "pois naquel intre o agarimo",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                18,
+                "C"
+              ],
+              [
+                20,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "foi onde o amor se atopou!",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                9,
+                "Am"
+              ],
+              [
+                19,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "Foron moitas as caricias",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                16,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "e nun intre alí quedou,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                6,
+                "Em"
+              ],
+              [
+                16,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "e ao carón do chisco o tempo",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                5,
+                "C"
+              ],
+              [
+                21,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "esa noite parou.",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                10,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Interludio",
+        "lines": [
+          {
+            "text": "G – Em – C – D",
+            "kind": "sequence"
+          }
+        ]
+      },
+      {
+        "title": "Ponte",
+        "lines": [
+          {
+            "text": "Xa non pensabas nas bágoas",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                20,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "naquela vella estación,",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                14,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "pois sabías para sempre",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                17,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "que cun chisco o amor quedou.",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                8,
+                "G"
+              ],
+              [
+                22,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "E aínda que partiras lonxe,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                21,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "nas túas cartas se tornaron",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                19,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "amores dun chisco que hoxe",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "afincados aínda son.",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                10,
+                "Am"
+              ],
+              [
+                16,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Retrouso",
+        "lines": [
+          {
+            "text": "Foi cun chisco dun sorriso",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                19,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "cando a súa vida tornou,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                12,
+                "Em"
+              ],
+              [
+                17,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "pois naquel intre o agarimo",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                18,
+                "C"
+              ],
+              [
+                20,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "foi onde o amor se atopou!",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                11,
+                "Am"
+              ],
+              [
+                19,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "Foron moitas as caricias",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                16,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "e nun intre alí quedou,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                6,
+                "Em"
+              ],
+              [
+                16,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "e ao carón do chisco o tempo",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                5,
+                "C"
+              ],
+              [
+                21,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "esa noite parou.",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                10,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Estrofa 2",
+        "lines": [
+          {
+            "text": "Foron cartas dun verán",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                17,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "que nos puidemos mandar,",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                17,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "porque o espazo alberga o tempo",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                26,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "antes de voltar xuntar.",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                9,
+                "Am"
+              ],
+              [
+                16,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "E por fin chegou o día",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                6,
+                "Em"
+              ],
+              [
+                17,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "en que te volvín mirar",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                10,
+                "C"
+              ],
+              [
+                17,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "cun sorriso de alegría.",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                12,
+                "C"
+              ]
+            ]
+          },
+          {
+            "text": "Que máis se pode agardar?",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ponte",
+        "lines": [
+          {
+            "text": "Fomos tolos, fomos ceibes,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                13,
+                "C"
+              ],
+              [
+                19,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "fomos quen de perdoar,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                14,
+                "Em"
+              ]
+            ]
+          },
+          {
+            "text": "fomos xuntanza sen filtros,",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                15,
+                "C"
+              ],
+              [
+                19,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "eu só pido unha vez máis.",
+            "chords": [
+              [
+                0,
+                "Am"
+              ],
+              [
+                20,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Retrouso final",
+        "lines": [
+          {
+            "text": "Foi cun chisco dun sorriso",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                15,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "cando a súa vida tornou,",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                8,
+                "Em"
+              ],
+              [
+                17,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "pois naquel intre o agarimo",
+            "chords": [
+              [
+                0,
+                "Em"
+              ],
+              [
+                18,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "foi onde o amor se atopou!",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                11,
+                "Am"
+              ]
+            ]
+          },
+          {
+            "text": "Foron moitas as caricias",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                16,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "e nun intre ali quedou,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                6,
+                "Em"
+              ],
+              [
+                16,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "e ao carón do chisco o tempo",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                5,
+                "C"
+              ],
+              [
+                21,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "esa noite parou.",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                10,
+                "D"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Peche acústico",
+        "lines": [
+          {
+            "text": "E xa cando pasan os anos,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                20,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "o amor dun chisco afincou,",
+            "chords": [
+              [
+                0,
+                "D"
+              ],
+              [
+                7,
+                "Em"
+              ],
+              [
+                18,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "lúa nova e crecente,",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                9,
+                "C"
+              ],
+              [
+                11,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "lúa chea xa chegou!",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                9,
+                "Am"
+              ],
+              [
+                12,
+                "D"
+              ]
+            ]
+          },
+          {
+            "text": "Pois hai cousas nesta vida,",
+            "chords": [
+              [
+                0,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "ti non perdas a ocasión,",
+            "chords": [
+              [
+                0,
+                "G"
+              ],
+              [
+                16,
+                "Bm"
+              ]
+            ]
+          },
+          {
+            "text": "pois quen sabe se nun intre…",
+            "chords": [
+              [
+                0,
+                "Bm"
+              ],
+              [
+                10,
+                "C"
+              ],
+              [
+                22,
+                "G"
+              ]
+            ]
+          },
+          {
+            "text": "quédate… foi a razón!",
+            "chords": [
+              [
+                0,
+                "C"
+              ],
+              [
+                9,
+                "D"
+              ],
+              [
+                15,
+                "G"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Coda instrumental",
+        "lines": [
+          {
+            "text": "G – Em – C – D – G",
+            "kind": "sequence"
+          }
+        ]
+      }
+    ]
   }
 }
