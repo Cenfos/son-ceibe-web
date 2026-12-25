@@ -175,12 +175,6 @@ function AlbumCard({ album }: { album: Album }) {
             className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
-          {album.year ? (
-            <span className="absolute left-4 top-4 rounded-full bg-background/85 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur">
-              {album.year}
-            </span>
-          ) : null}
-
           {canFlip && (
             <button
               type="button"
@@ -205,10 +199,7 @@ function AlbumCard({ album }: { album: Album }) {
 
         <time dateTime={album.releaseDate} className="mt-3 block text-sm text-muted-foreground">{formatReleaseDate(album.releaseDate, lang)}</time>
 
-
-
         <div className="mt-8">
-          <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{tr.music.platforms}</h4>
           <AlbumPlatformLinks album={album} includeSpotify />
         </div>
 
