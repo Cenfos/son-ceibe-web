@@ -170,8 +170,8 @@ const singleEntries: Single[] = [
     featureOnHome: false,
     tracklist: ["Chiscos de Amor!"],
     description: {
-      gl: "Unha canción sobre eses pequenos instantes nos que agroma o amor. Xa dispoñible en Spotify, YouTube Music, Amazon Music e Apple Music.",
-      es: "Una canción sobre esos pequeños instantes en los que nace el amor. Ya disponible en Spotify, YouTube Music, Amazon Music y Apple Music.",
+      gl: "Unha canción sobre eses pequenos instantes nos que agroma o amor.",
+      es: "Una canción sobre esos pequeños instantes en los que nace el amor.",
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/4PHY8fKr3kophwcmFeHS2C",
@@ -190,8 +190,8 @@ const singleEntries: Single[] = [
     featureOnHome: false,
     tracklist: ["No río da vida!"],
     description: {
-      gl: "Single de Son Ceibe publicado o 12 de decembro de 2026. Xa dispoñible en Spotify, YouTube Music, Amazon Music e Apple Music.",
-      es: "Single de Son Ceibe publicado el 12 de diciembre de 2026. Ya disponible en Spotify, YouTube Music, Amazon Music y Apple Music.",
+      gl: "O río reflicte o paso do tempo e leva consigo as lembranzas e os amores dunha vida.",
+      es: "El río refleja el paso del tiempo y lleva consigo los recuerdos y los amores de una vida.",
     },
     links: {
       spotify: "https://open.spotify.com/intl-es/album/2AbXnYqBUCgCKPMjzX4KR3",
@@ -211,8 +211,8 @@ const singleEntries: Single[] = [
     "Desta terra foi a voz"
   ],
   "description": {
-    "gl": "Single de Son Ceibe publicado o 17 de outubro de 2026. Xa dispoñible en Spotify, Amazon Music e Apple Music.",
-    "es": "Single de Son Ceibe publicado el 17 de octubre de 2026. Ya disponible en Spotify, Amazon Music y Apple Music."
+    "gl": "Unha homenaxe a Castelao e ao seu lapis, que deu voz á xente do mar e a quen tivo que emigrar.",
+    "es": "Un homenaje a Castelao y a su lápiz, que dio voz a la gente del mar y a quienes tuvieron que emigrar."
   },
   "links": {
     "spotify": "https://open.spotify.com/intl-es/album/2GJUUKrdWsTjewldBE58dK",
@@ -231,8 +231,8 @@ const singleEntries: Single[] = [
     "No puzle da vida!"
   ],
   "description": {
-    "gl": "Single de Son Ceibe publicado o 10 de outubro de 2026. Xa dispoñible en Spotify, Amazon Music e Apple Music.",
-    "es": "Single de Son Ceibe publicado el 10 de octubre de 2026. Ya disponible en Spotify, Amazon Music y Apple Music."
+    "gl": "Unha canción sobre os amores perdidos e as lembranzas que axudan a xuntar as pezas da vida.",
+    "es": "Una canción sobre los amores perdidos y los recuerdos que ayudan a juntar las piezas de la vida."
   },
   "links": {
     "spotify": "https://open.spotify.com/intl-es/album/4rowfcO6ABGT6U5kiBSSjt",

@@ -112,28 +112,6 @@ function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string 
         </p>
         <time dateTime={single.releaseDate} className="mt-3 block text-sm text-muted-foreground">{formatReleaseDate(single.releaseDate, lang)}</time>
 
-        {single.tracklist && single.tracklist.length > 0 && (
-          <div className="mx-auto mt-6 max-w-md">
-            <h4 className="mb-3 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              <Music className="size-3.5" />
-              {tr.music.tracklist}
-            </h4>
-            <ol className="space-y-1.5 text-left">
-              {single.tracklist.map((track, i) => (
-                <li
-                  key={i}
-                  className="flex items-center gap-3 text-sm text-foreground"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary text-[10px] font-semibold text-secondary-foreground">
-                    {i + 1}
-                  </span>
-                  {track}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-
         {platforms.length > 0 && (
           <div className="mx-auto mt-6 max-w-md">
             <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
