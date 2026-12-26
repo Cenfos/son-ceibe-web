@@ -51,7 +51,7 @@ export function HomeHighlights() {
     <section className="bg-background py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-serif text-3xl font-semibold">{tr.home.latest}</h2>
+          <h2 className="font-uncial text-3xl text-flag-blue">{tr.home.latest}</h2>
           <Link href="/singles" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{tr.home.allSingles}<ArrowRight className="size-4" /></Link>
         </div>
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
@@ -66,7 +66,7 @@ export function HomeHighlights() {
     {otherAlbums.length > 0 && <section className="bg-secondary py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-serif text-3xl font-semibold">{release?.kind === "album" ? (lang === "gl" ? "Máis discos" : "Más discos") : tr.music.title}</h2>
+          <h2 className="font-uncial text-3xl text-flag-blue">{release?.kind === "album" ? (lang === "gl" ? "Máis discos" : "Más discos") : tr.music.title}</h2>
           <Link href="/albums" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{tr.home.allAlbums}<ArrowRight className="size-4" /></Link>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">
