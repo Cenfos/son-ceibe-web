@@ -33,9 +33,6 @@ export function HeroSection() {
         <p className="mt-4 text-xl font-medium tracking-wide text-accent sm:text-2xl">
           {tr.hero.tagline}
         </p>
-        <p className="mx-auto mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-foreground sm:mt-4">
-          {tr.hero.subtitle}
-        </p>
 
         {album && (
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">

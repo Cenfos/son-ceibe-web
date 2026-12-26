@@ -42,7 +42,7 @@ export function VideosSection() {
                 </button>}
               </div>
               <div className="p-4">
-                <h3 className="font-medium text-foreground">{video.title}</h3>
+                <h3 className="font-uncial text-2xl text-accent">{video.title}</h3>
                 {video.album && (
                   <p className="mt-1 text-xs text-muted-foreground">{video.album}</p>
                 )}

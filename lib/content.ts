@@ -431,7 +431,6 @@ export const t = {
     },
     hero: {
       tagline: "Folk rock galego en fusión",
-      subtitle: "Cancións que nacen da nosa terra.",
       listen: "Escoitar",
       viewSongs: "Ver cancións e letras",
       discover: "Coñecer o proxecto",
@@ -532,7 +531,6 @@ export const t = {
     },
     hero: {
       tagline: "Folk rock gallego en fusión",
-      subtitle: "Canciones que nacen de nuestra tierra.",
       listen: "Escuchar",
       viewSongs: "Ver canciones y letras",
       discover: "Conocer el proyecto",

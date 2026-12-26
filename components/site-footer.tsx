@@ -51,15 +51,13 @@ export function SiteFooter() {
                 onClick={item.onClick}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={`group flex items-center justify-center gap-2 rounded-full border border-border bg-card px-3 py-2.5 text-sm font-medium transition-all hover:bg-secondary sm:px-4 ${
+                className={`group flex items-center justify-center gap-2 rounded-full border border-border bg-card px-3 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent focus-visible:border-accent focus-visible:bg-accent/10 focus-visible:text-accent sm:px-4 ${
                   item.copied ? "border-green-500/50 text-green-600" : "text-foreground"
                 }`}
                 aria-label={item.label}
               >
                 <item.icon
-                  className={`size-4 transition-transform group-hover:scale-110 ${
-                    item.copied ? "text-green-600" : ""
-                  }`}
+                  className="size-4 transition-transform group-hover:scale-110"
                   aria-hidden="true"
                 />
                 <span>{item.label}</span>
