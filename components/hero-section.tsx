@@ -30,7 +30,7 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-4xl px-4 text-center md:px-6">
         <h1 className="sr-only">Son Ceibe</h1>
         <HeroWordmarkImage />
-        <p className="mt-4 text-xl font-medium tracking-wide text-accent sm:text-2xl">
+        <p className="mt-4 text-balance font-uncial text-2xl leading-snug text-flag-blue sm:text-3xl">
           {tr.hero.tagline}
         </p>
 

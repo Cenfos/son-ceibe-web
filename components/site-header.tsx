@@ -6,7 +6,10 @@ import { useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 
-const navLinkClass = "rounded-full text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary"
+const navLinkClass = "rounded-full border border-transparent text-sm font-medium text-muted-foreground transition-colors " +
+  "hover:border-accent hover:bg-accent/10 hover:text-accent " +
+  "focus-visible:border-accent focus-visible:bg-accent/10 focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
+  "aria-[current=page]:not-hover:not-focus-visible:bg-primary/10 aria-[current=page]:not-hover:not-focus-visible:text-primary"
 
 export function SiteHeader() {
   const { lang, setLang, tr } = useLanguage()
