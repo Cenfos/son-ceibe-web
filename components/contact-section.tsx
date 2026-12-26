@@ -47,10 +47,10 @@ export function ContactSection() {
     <section id="contact" className="scroll-mt-16 bg-secondary py-20 md:py-28">
       <div className="mx-auto max-w-2xl px-4 md:px-6">
         <div className="mb-14 text-center">
-          <h2 className="text-balance font-serif text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+          <h1 className="text-balance font-uncial text-4xl text-flag-blue md:text-5xl">
             {tr.contact.title}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-2xl leading-snug text-accent">
             {tr.contact.subtitle}
           </p>
         </div>

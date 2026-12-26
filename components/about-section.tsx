@@ -19,10 +19,10 @@ export function AboutSection() {
           </div>
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Son Ceibe · Folk rock galego en fusión</p>
-            <h1 className="text-balance font-serif text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+            <h1 className="text-balance font-uncial text-4xl text-flag-blue md:text-5xl">
               {tr.about.title}
             </h1>
-            <p className="mt-5 border-l-2 border-accent pl-5 font-serif text-2xl leading-relaxed text-foreground">{lang === "gl" ? "A nosa terra tamén se conta en cancións." : "Nuestra tierra también se cuenta en canciones."}</p>
+            <p className="mt-5 border-l-2 border-accent pl-5 font-serif text-2xl leading-relaxed text-accent">{lang === "gl" ? "A nosa terra tamén se conta en cancións." : "Nuestra tierra también se cuenta en canciones."}</p>
             <div className="mt-6 space-y-4">
               {tr.about.paragraphs?.map((paragraph, index) => (
                 <p 
