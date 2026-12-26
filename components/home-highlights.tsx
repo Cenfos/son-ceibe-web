@@ -44,7 +44,7 @@ export function HomeHighlights() {
     </section>}
     <section className="bg-secondary py-16 md:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:px-6">
-        <div className="max-w-2xl"><h2 className="font-serif text-3xl font-semibold">{tr.home.lyricsTitle}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{tr.home.lyricsBody}</p></div>
+        <div className="max-w-2xl"><h2 className="font-uncial text-3xl text-flag-blue">{tr.home.lyricsTitle}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{tr.home.lyricsBody}</p></div>
         <Link href="/letras" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">{tr.home.allLyrics}<ArrowRight className="size-4" aria-hidden="true" /></Link>
       </div>
     </section>
@@ -96,7 +96,7 @@ export function HomeHighlights() {
         </div>
         <div className="flex flex-col items-start justify-center p-7 sm:p-10 md:p-12">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{lang === "gl" ? "O universo de Son Ceibe" : "El universo de Son Ceibe"}</p>
-          <h2 className="mt-4 text-balance font-serif text-3xl font-semibold md:text-4xl">{tr.home.introTitle}</h2>
+          <h2 className="mt-4 text-balance font-uncial text-3xl text-flag-blue md:text-4xl">{tr.home.introTitle}</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{tr.home.introBody}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{lang === "gl" ? "Un proxecto musical de Camilo Rodríguez. Cancións en galego para contar o que somos e o que sentimos." : "Un proyecto musical de Camilo Rodríguez. Canciones en gallego para contar lo que somos y lo que sentimos."}</p>
           <Link href="/grupo" className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"><Compass className="size-4" aria-hidden="true" />{tr.hero.discover}<ArrowRight className="size-4" aria-hidden="true" /></Link>

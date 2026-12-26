@@ -2,13 +2,16 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+
+const navLinkClass = "rounded-full text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary"
 
 export function SiteHeader() {
   const { lang, setLang, tr } = useLanguage()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   const pathname = usePathname()
   const links = [
@@ -21,44 +24,45 @@ export function SiteHeader() {
     { href: "/contacto", label: tr.nav.contact },
     ...(pathname === "/" ? [{ href: "/studio", label: "Studio" }] : []),
   ]
+  const isCurrent = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"))
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !mobileOpen) return
+        setMobileOpen(false)
+        menuButton.current?.focus()
+      }}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-        {/* Logo */}
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 md:px-6">
         <Link
           href="/"
           aria-label="Son Ceibe · Inicio"
-          className="flex shrink-0 items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-foreground"
+          className="flex shrink-0 items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-2.5"
         >
           <img
             src="/son-ceibe-logo.webp"
             alt=""
-            aria-hidden="true"
-            className="h-9 w-9 rounded-full object-cover"
+            className="size-9 rounded-full object-cover"
           />
-          <span className="hidden sm:inline">Son Ceibe</span>
+          <span className="whitespace-nowrap font-uncial text-xl leading-none text-accent sm:text-2xl">Son Ceibe</span>
         </Link>
 
-        {/* Navegación desktop */}
-        <nav className="hidden items-center gap-3 lg:gap-5 md:flex" aria-label="Principal">
+        <nav className="hidden items-center gap-0.5 rounded-full border border-border bg-card/60 p-1 lg:flex" aria-label="Principal">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+              className={navLinkClass + " inline-flex min-h-9 items-center whitespace-nowrap px-3"}
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Derecha: idioma + menú móvil */}
-        <div className="flex items-center gap-2">
-          {/* Selector de idioma */}
+        <div className="flex shrink-0 items-center gap-2">
           <div
             className="flex items-center rounded-full border border-border bg-card p-0.5 text-xs font-semibold"
             role="group"
@@ -70,49 +74,48 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setLang(code)}
                 aria-pressed={lang === code}
-                className={`rounded-full px-3 py-1 transition-colors ${
+                className={"rounded-full px-3 py-1 transition-colors " + (
                   lang === code
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
-                }`}
+                )}
               >
                 {code === "gl" ? "GL" : "ES"}
               </button>
             ))}
           </div>
 
-          {/* Botón menú móvil */}
           <button
+            ref={menuButton}
             type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground md:hidden"
+            onClick={() => setMobileOpen(open => !open)}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? (lang === "gl" ? "Pechar menú" : "Cerrar menú") : "Abrir menú"}
           >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {mobileOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Menú móvil desplegable */}
-      {mobileOpen && (
-        <div className="absolute right-2 top-full mt-2 max-h-[calc(100dvh-5rem)] w-56 overflow-y-auto rounded-xl border border-border bg-background/95 shadow-xl backdrop-blur-md md:hidden">
-          <nav id="mobile-navigation" className="flex flex-col px-2 py-2" aria-label={lang === "gl" ? "Móbil" : "Móvil"}>
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      )}
+      <nav
+        id="mobile-navigation"
+        className={"absolute inset-x-4 top-full mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-border bg-background p-2 shadow-xl sm:left-auto sm:w-72 lg:hidden " + (mobileOpen ? "grid gap-1" : "hidden")}
+        aria-label={lang === "gl" ? "Móbil" : "Móvil"}
+      >
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={isCurrent(link.href) ? "page" : undefined}
+            onClick={() => setMobileOpen(false)}
+            className={navLinkClass + " flex min-h-11 items-center px-4"}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   )
 }

@@ -26,7 +26,7 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
         {/* Singles */}
         {mode !== "albums" && <div className={mode === "all" ? "mb-20" : ""}>
           <div className="mb-14 max-w-2xl">
-            <h1 className="text-balance font-uncial text-4xl text-accent md:text-5xl">
+            <h1 className="text-balance font-uncial text-4xl text-flag-blue md:text-5xl">
               {tr.music.singlesTitle}
             </h1>
             <p className="mt-4 text-pretty font-uncial text-2xl leading-snug text-accent">
@@ -52,7 +52,7 @@ export function AlbumsSection({ mode = "all", singleLyricPaths }: {
         {mode !== "singles" && <>
         {/* Discos */}
         <div className="mb-14 max-w-2xl">
-          <AlbumHeading className="text-balance font-uncial text-4xl text-accent md:text-5xl">
+          <AlbumHeading className="text-balance font-uncial text-4xl text-flag-blue md:text-5xl">
             {tr.music.title}
           </AlbumHeading>
           <p className="mt-4 text-pretty font-uncial text-2xl leading-snug text-accent">
