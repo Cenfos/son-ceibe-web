@@ -10,6 +10,7 @@ import { AlbumPlatformLinks } from "@/components/album-platform-links"
 import { LyricsPdfButton } from "@/components/lyrics-pdf-button"
 import { SongbookScore } from "@/components/songbook-score"
 import { SongLyricsBody } from "@/components/song-lyrics-body"
+import { SpotifyTrackLink } from "@/components/spotify-track-link"
 import { AlbumShare } from "@/components/album-share"
 import { lyricSlug, songbookAlbumPdf, songbookSongPdf } from "@/lib/songbook-downloads"
 import { albumPath, albumSlug } from "@/lib/album-path"
@@ -52,7 +53,8 @@ export function PublishedAlbumPage({ album, songs, otherAlbums }: { album: Album
             </summary>
             <div className="mb-5 rounded-xl border border-[#cbd8c5] bg-[#eff5eb] px-3 py-5 text-[#101610] sm:ml-10 sm:px-8 sm:py-6">
               {(pdf || song) ? (
-                <div className="mb-6 flex flex-wrap items-start gap-3">
+                <div className="mb-6 flex flex-wrap items-center gap-3">
+                  <SpotifyTrackLink id={id} />
                   {pdf ? <a href={pdf} download className={downloadClass}><Download className="size-4" aria-hidden="true" />Descargar letra con acordes (PDF)</a> : song && <LyricsPdfButton songs={[song]} title={song.title} />}
                   {!pdf && song && <Link href={lyricPath(id)} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
                     {lang === "gl" ? "Abrir páxina da canción" : "Abrir página de la canción"}<ArrowRight className="size-4" aria-hidden="true" />

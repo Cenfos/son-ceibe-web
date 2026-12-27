@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Download, Search } from "
 import { useLanguage } from "@/components/language-provider"
 import { SongbookScore } from "@/components/songbook-score"
 import { SongLyricsBody } from "@/components/song-lyrics-body"
+import { SpotifyTrackLink } from "@/components/spotify-track-link"
 import { songbookAlbumPdf, songbookSongPdf } from "@/lib/songbook-downloads"
 import { loadLyric } from "@/lib/load-lyric"
 import { lyricCollectionPath, lyricPath } from "@/lib/lyric-path"
@@ -137,9 +138,12 @@ export function LyricsLibrary({ index, collections, activeCollection }: {
               {isOpen && (
                 <div id={panelId} aria-busy={pending[song.id]} className="border-t border-[#cbd8c5] bg-[#eff5eb] px-3 py-5 text-[#101610] sm:px-9 sm:py-7">
                   <div className={pdf ? undefined : "mx-auto max-w-2xl"}>
-                    <Link href={lyricPath(song.id)} prefetch={false} className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
-                      {lang === "gl" ? "Abrir páxina da canción" : "Abrir página de la canción"}<ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
+                    <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <SpotifyTrackLink id={song.id} preferSingle={collection?.singles} />
+                      <Link href={lyricPath(song.id)} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+                        {lang === "gl" ? "Abrir páxina da canción" : "Abrir página de la canción"}<ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                     {pdf ? <SongbookScore key={song.id} id={song.id} title={song.title} /> : <>
                       {pending[song.id] && <p role="status">Cargando letra…</p>}
                       {errors[song.id] && <div role="alert"><p>{lang === "gl" ? "Non se puido cargar a letra." : "No se pudo cargar la letra."}</p><button type="button" onClick={() => void fetchSong(song.id)} className="mt-3 rounded-full border border-[#aebda6] px-5 py-2 font-semibold">{lang === "gl" ? "Tentar de novo" : "Reintentar"}</button></div>}

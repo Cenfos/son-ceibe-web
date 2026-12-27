@@ -10,6 +10,7 @@ import { formatReleaseDate } from "@/lib/release-date"
 import { AlbumPlatformLinks } from "@/components/album-platform-links"
 import { SpotifyEmbed } from "@/components/spotify-embed"
 import { SongbookScore } from "@/components/songbook-score"
+import { SpotifyTrackLink } from "@/components/spotify-track-link"
 import { lyricSlug, songbookAlbumPdf, songbookSongPdf } from "@/lib/songbook-downloads"
 
 export function AlbumsSection({ mode = "all", singleLyricPaths }: {
@@ -140,10 +141,13 @@ function SingleCard({ single, lyricHref }: { single: Single; lyricHref?: string 
               Ver letra con acordes
             </summary>
             <div className="rounded-b-xl bg-[#eff5eb] p-3 text-[#101610] sm:p-6">
-              <a href={pdf} download className="mb-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline">
-                <Download className="size-4" aria-hidden="true" />
-                Descargar letra con acordes (PDF)
-              </a>
+              <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <SpotifyTrackLink id={songId} preferSingle />
+                <a href={pdf} download className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline">
+                  <Download className="size-4" aria-hidden="true" />
+                  Descargar letra con acordes (PDF)
+                </a>
+              </div>
               <SongbookScore id={songId} title={single.title} />
             </div>
           </details>

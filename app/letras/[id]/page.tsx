@@ -55,11 +55,9 @@ export async function generateMetadata({ params }: LyricPageProps): Promise<Meta
 
 export default async function LyricPage({ params }: LyricPageProps) {
   const { id } = await params
-  const { song, single, hasChords, hasScore, pdfHref } = getLyric(id)
+  const { song, hasChords, hasScore, pdfHref } = getLyric(id)
   const albumName = lyricIndex.find(entry => entry.id === id)?.album ?? song.album
   const album = albums.find(item => item.title === albumName)
-  const singleHref = single?.links.spotify || single?.links.youtubeMusic || single?.links.appleMusic || single?.links.youtube || single?.links.bandcamp
-  const albumHref = album?.links.spotify || album?.links.youtubeMusic || album?.links.appleMusic || album?.links.amazonMusic
 
   return (
     <PageLayout>
@@ -71,8 +69,6 @@ export default async function LyricPage({ params }: LyricPageProps) {
         pdfHref={pdfHref}
         albumName={albumName}
         albumPath={album && albumPath(album)}
-        listenHref={singleHref || albumHref}
-        listenKind={singleHref ? "single" : "album"}
       />
     </PageLayout>
   )

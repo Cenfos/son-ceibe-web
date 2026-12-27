@@ -2,11 +2,12 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowLeft, Copy, Download, ExternalLink } from "lucide-react"
+import { ArrowLeft, Copy, Download } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { LyricsPdfButton } from "@/components/lyrics-pdf-button"
 import { SongbookScore } from "@/components/songbook-score"
 import { SongLyricsBody } from "@/components/song-lyrics-body"
+import { SpotifyTrackLink } from "@/components/spotify-track-link"
 import { lyricPath } from "@/lib/lyric-path"
 import type { SongLyric } from "@/lib/lyrics/types"
 
@@ -18,28 +19,24 @@ type SongLyricPageProps = {
   pdfHref?: string
   albumName: string
   albumPath?: string
-  listenHref?: string
-  listenKind: "single" | "album"
 }
 
 const labels = {
   gl: {
     back: "Volver ás letras",
-    listen: { single: "Escoitar o single", album: "Escoitar o disco" },
     copy: "Copiar ligazón",
     copied: "Ligazón copiada",
     failed: "Non se puido copiar a ligazón",
   },
   es: {
     back: "Volver a las letras",
-    listen: { single: "Escuchar el single", album: "Escuchar el disco" },
     copy: "Copiar enlace",
     copied: "Enlace copiado",
     failed: "No se pudo copiar el enlace",
   },
 }
 
-export function SongLyricPage({ id, song, hasChords, hasScore, pdfHref, albumName, albumPath, listenHref, listenKind }: SongLyricPageProps) {
+export function SongLyricPage({ id, song, hasChords, hasScore, pdfHref, albumName, albumPath }: SongLyricPageProps) {
   const { lang } = useLanguage()
   const text = labels[lang]
   const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null)
@@ -70,11 +67,7 @@ export function SongLyricPage({ id, song, hasChords, hasScore, pdfHref, albumNam
               {hasChords ? "Descargar PDF con acordes" : "Descargar PDF"}
             </a>
           ) : <LyricsPdfButton songs={[song]} title={song.title} />}
-          {listenHref && (
-            <a href={listenHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-secondary">
-              {text.listen[listenKind]}<ExternalLink className="size-4" aria-hidden="true" />
-            </a>
-          )}
+          <SpotifyTrackLink id={id} />
           <button type="button" onClick={copyLink} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-secondary">
             <Copy className="size-4" aria-hidden="true" />{text.copy}
           </button>
