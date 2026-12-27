@@ -3,13 +3,13 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowRight, BookOpen, ChevronDown, Download, Guitar, Search, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Download, Guitar, Search } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { SongbookScore } from "@/components/songbook-score"
 import { SongLyricsBody } from "@/components/song-lyrics-body"
 import { songbookAlbumPdf, songbookSongPdf } from "@/lib/songbook-downloads"
 import { loadLyric } from "@/lib/load-lyric"
-import { lyricPath } from "@/lib/lyric-path"
+import { lyricCollectionPath, lyricPath } from "@/lib/lyric-path"
 import type { SongLyric } from "@/lib/lyrics/types"
 import type { LyricIndexEntry, LyricCollection } from "@/lib/lyrics-library-types"
 
@@ -39,19 +39,23 @@ function PdfDownload({ ids, title, collection = false, href }: { ids: string[]; 
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 
-export function LyricsLibrary({ index, collections }: { index: LyricIndexEntry[]; collections: LyricCollection[] }) {
+export function LyricsLibrary({ index, collections, activeCollection }: {
+  index: LyricIndexEntry[]
+  collections: LyricCollection[]
+  activeCollection?: LyricCollection | "all"
+}) {
   const { lang } = useLanguage()
-  const [selected, setSelected] = useState<string | null>(null)
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState<string | null>(null)
   const [loaded, setLoaded] = useState<Record<string, SongLyric>>({})
   const [pending, setPending] = useState<Record<string, boolean>>({})
   const [errors, setErrors] = useState<Record<string, boolean>>({})
-  const collection = collections.find(item => item.id === selected)
+  const collection = activeCollection === "all" ? undefined : activeCollection
   const searching = query.trim().length > 0
   const visible = index.filter(song => (!collection || song.collections.includes(collection.title)) && (!searching || normalize(song.title).includes(normalize(query.trim()))))
-  const showResults = !!selected || searching
+  const showResults = Boolean(activeCollection) || searching
   const title = collection?.title ?? (lang === "gl" ? "Todas as cancións" : "Todas las canciones")
+  const allSongsLabel = lang === "gl" ? "Ver todas as cancións" : "Ver todas las canciones"
   async function fetchSong(id: string) {
     setPending(previous => ({ ...previous, [id]: true })); setErrors(previous => ({ ...previous, [id]: false }))
     try { const song = await loadLyric(id); setLoaded(previous => ({ ...previous, [id]: song })) }
@@ -63,15 +67,52 @@ export function LyricsLibrary({ index, collections }: { index: LyricIndexEntry[]
     setOpen(id)
     if (!songbookSongPdf(id) && !loaded[id] && !pending[id]) void fetchSong(id)
   }
-  function select(id: string) { setSelected(id); setQuery(""); setOpen(null) }
-  return <section className="mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
-    <header className="mx-auto max-w-2xl text-center"><h1 className="font-uncial text-4xl text-flag-blue md:text-5xl">Letras</h1><p className="mt-4 text-pretty text-2xl leading-snug text-accent">{lang === "gl" ? "Escolle un disco ou busca a túa canción. Letras para ler, cantar e levar contigo en PDF." : "Elige un disco o busca tu canción. Letras para leer, cantar y llevar contigo en PDF."}</p></header>
-    <div className="relative mx-auto mb-10 mt-8 max-w-xl"><label htmlFor="library-search" className="sr-only">{lang === "gl" ? "Buscar canción polo título" : "Buscar canción por título"}</label><Search className="pointer-events-none absolute left-4 top-4 size-5 text-muted-foreground" aria-hidden="true" /><input id="library-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setOpen(null) }} placeholder={lang === "gl" ? "Que canción buscas?" : "¿Qué canción buscas?"} className="min-h-14 w-full rounded-full border border-border bg-card py-3 pl-12 pr-5 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/25" /></div>
-    <div role="group" aria-label={lang === "gl" ? "Escoller colección" : "Elegir colección"} className="grid gap-4 sm:grid-cols-3">{collections.map(item => <button key={item.id} type="button" aria-pressed={selected === item.id} onClick={() => select(item.id)} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 text-left transition-colors hover:bg-secondary aria-pressed:border-accent aria-pressed:bg-secondary aria-pressed:ring-1 aria-pressed:ring-accent"><Image src={item.cover} alt="" width={160} height={160} sizes="80px" className="size-20 shrink-0 rounded-lg object-cover shadow-sm" /><span className="min-w-0"><span className="block font-serif text-xl font-semibold leading-snug">{item.title}</span><span className="mt-2 block text-sm text-muted-foreground">{item.count + " letras"}</span></span></button>)}</div>
-    <div className="mt-5 flex flex-wrap justify-center gap-3"><button type="button" onClick={() => select("all")} aria-pressed={selected === "all"} className="min-h-11 rounded-full border border-border px-5 py-2 text-sm font-semibold hover:bg-secondary aria-pressed:bg-secondary">{lang === "gl" ? "Ver todas as cancións" : "Ver todas las canciones"}</button>{selected && <button type="button" onClick={() => { setSelected(null); setQuery(""); setOpen(null) }} className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground hover:text-foreground"><X className="size-4" />{lang === "gl" ? "Limpar selección" : "Limpiar selección"}</button>}</div>
-    {!showResults ? <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-dashed border-border px-6 py-10 text-center"><BookOpen className="mx-auto size-8 text-accent" aria-hidden="true" /><h2 className="mt-4 font-serif text-2xl font-semibold">{lang === "gl" ? "Cada canción ten a súa historia" : "Cada canción tiene su historia"}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{lang === "gl" ? "Escolle unha colección de arriba ou escribe un título no buscador para empezar." : "Elige una colección de arriba o escribe un título en el buscador para empezar."}</p></div> : <div className="mt-12">
-      <header className="mb-6 flex flex-wrap items-start justify-between gap-5"><div><h2 className="font-serif text-3xl font-semibold">{title}</h2><p role="status" className="mt-2 text-sm text-muted-foreground">{visible.length} {visible.length === 1 ? (lang === "gl" ? "canción" : "canción") : (lang === "gl" ? "cancións" : "canciones")}{searching ? ' · "' + query.trim() + '"' : ""}</p>{collection && <Link prefetch={false} href={collection.href} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:underline">{collection.singles ? (lang === "gl" ? "Ver singles" : "Ver singles") : (lang === "gl" ? "Escoitar e coñecer o disco" : "Escuchar y conocer el disco")}<ArrowRight className="size-4" /></Link>}</div>{visible.length > 0 && <PdfDownload ids={visible.map(song => song.id)} title={searching ? title + " - " + query.trim() : title} collection href={searching ? undefined : songbookAlbumPdf(collection?.id)} />}</header>
-      {!visible.length && <p className="rounded-xl border border-border bg-card p-7 text-center text-muted-foreground">{lang === "gl" ? "Non atopamos cancións con ese título. Proba con outra palabra ou limpa a selección." : "No encontramos canciones con ese título. Prueba otra palabra o limpia la selección."}</p>}
+  return <section className={`mx-auto max-w-6xl px-4 md:px-6 ${activeCollection ? "py-5 md:py-8" : "py-12 md:py-16"}`}>
+    {activeCollection ? (
+      <header>
+        <nav className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-0.5" aria-label="Navegación de letras">
+          <Link href="/letras" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            {lang === "gl" ? "Volver aos discos" : "Volver a los discos"}
+          </Link>
+          {collection && <Link href={lyricCollectionPath("todas")} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">{allSongsLabel}</Link>}
+        </nav>
+        <h1 className={`text-balance font-uncial text-3xl leading-tight md:text-5xl ${collection && !collection.singles ? "text-accent" : "text-flag-blue"}`}>{title}</h1>
+      </header>
+    ) : (
+      <header className="mx-auto max-w-2xl text-center"><h1 className="font-uncial text-4xl text-flag-blue md:text-5xl">Letras</h1><p className="mt-4 text-pretty text-2xl leading-snug text-accent">{lang === "gl" ? "Escolle un disco ou busca a túa canción. Letras para ler, cantar e levar contigo en PDF." : "Elige un disco o busca tu canción. Letras para leer, cantar y llevar contigo en PDF."}</p></header>
+    )}
+    <div className={`relative max-w-xl ${activeCollection ? "my-4" : "mx-auto mb-8 mt-8"}`}>
+      <label htmlFor="library-search" className="sr-only">{lang === "gl" ? "Buscar canción polo título" : "Buscar canción por título"}</label>
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+      <input id="library-search" type="search" value={query} onChange={event => { setQuery(event.target.value); setOpen(null) }} placeholder={lang === "gl" ? "Que canción buscas?" : "¿Qué canción buscas?"} className="min-h-12 w-full rounded-full border border-border bg-card py-3 pl-12 pr-5 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/25" />
+    </div>
+    {!showResults ? <>
+      <nav aria-label={lang === "gl" ? "Escoller colección" : "Elegir colección"} className="grid gap-4 sm:grid-cols-3">
+        {collections.map(item => (
+          <Link key={item.id} href={lyricCollectionPath(item.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-secondary">
+            <Image src={item.cover} alt="" width={160} height={160} sizes="80px" className="size-20 shrink-0 rounded-lg object-cover shadow-sm" />
+            <span className="min-w-0"><span className="block font-serif text-xl font-semibold leading-snug">{item.title}</span><span className="mt-2 block text-sm text-muted-foreground">{item.count + " letras"}</span></span>
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-5 flex justify-center">
+        <Link href={lyricCollectionPath("todas")} className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-semibold hover:bg-secondary">{allSongsLabel}</Link>
+      </div>
+      <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-dashed border-border px-6 py-10 text-center"><BookOpen className="mx-auto size-8 text-accent" aria-hidden="true" /><h2 className="mt-4 font-serif text-2xl font-semibold">{lang === "gl" ? "Cada canción ten a súa historia" : "Cada canción tiene su historia"}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{lang === "gl" ? "Escolle unha colección de arriba ou escribe un título no buscador para empezar." : "Elige una colección de arriba o escribe un título en el buscador para empezar."}</p></div>
+    </> : <div>
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <div>
+          {!activeCollection && <h2 className="mb-1 font-serif text-2xl font-semibold">{lang === "gl" ? "Resultados da busca" : "Resultados de la búsqueda"}</h2>}
+          <p role="status" className="text-sm text-muted-foreground">{visible.length} {visible.length === 1 ? "canción" : lang === "gl" ? "cancións" : "canciones"}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {collection && <Link prefetch={false} href={collection.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline">{collection.singles ? "Ver singles" : (lang === "gl" ? "Escoitar o disco" : "Escuchar el disco")}<ArrowRight className="size-4" aria-hidden="true" /></Link>}
+          {!activeCollection && <Link href={lyricCollectionPath("todas")} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">{allSongsLabel}</Link>}
+          {visible.length > 0 && <PdfDownload ids={visible.map(song => song.id)} title={searching ? title + " - " + query.trim() : title} collection href={searching ? undefined : songbookAlbumPdf(collection?.id)} />}
+        </div>
+      </header>
+      {!visible.length && <p className="rounded-xl border border-border bg-card p-7 text-center text-muted-foreground">{lang === "gl" ? "Non atopamos cancións con ese título. Proba con outra palabra." : "No encontramos canciones con ese título. Prueba otra palabra."}</p>}
       <div className="space-y-3">
         {visible.map(song => {
           const pdf = songbookSongPdf(song.id)
