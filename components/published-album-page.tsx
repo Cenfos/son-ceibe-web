@@ -50,7 +50,7 @@ export function PublishedAlbumPage({ album, songs, otherAlbums }: { album: Album
               </div>
               <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
             </summary>
-            <div className="mb-5 rounded-xl border border-[#cbd8c5] bg-[#eff5eb] px-5 py-6 text-[#101610] sm:ml-10 sm:px-8">
+            <div className="mb-5 rounded-xl border border-[#cbd8c5] bg-[#eff5eb] px-3 py-5 text-[#101610] sm:ml-10 sm:px-8 sm:py-6">
               {(pdf || song) ? (
                 <div className="mb-6 flex flex-wrap items-start gap-3">
                   {pdf ? <a href={pdf} download className={downloadClass}><Download className="size-4" aria-hidden="true" />Descargar letra con acordes (PDF)</a> : song && <LyricsPdfButton songs={[song]} title={song.title} />}

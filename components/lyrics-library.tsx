@@ -20,13 +20,21 @@ function PdfDownload({ ids, title, collection = false, href }: { ids: string[]; 
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   async function download() {
-    setBusy(true); setFailed(false)
-    try { const [songs, pdf] = await Promise.all([Promise.all(ids.map(loadLyric)), import("@/lib/lyrics-pdf")]); await pdf.downloadLyricsPdf(songs, title) }
-    catch { setFailed(true) }
-    finally { setBusy(false) }
+    setBusy(true)
+    setFailed(false)
+    try {
+      const { downloadSongbookResultsPdf } = await import("@/lib/lyrics-pdf")
+      await downloadSongbookResultsPdf(ids, title)
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
   }
-  if (href) return <a href={href} download aria-label={"PDF con acordes · " + title} className={pdfClass}><Download className="size-4" aria-hidden="true" />{collection ? (lang === "gl" ? "PDF do cancioneiro" : "PDF del cancionero") : "PDF"}</a>
-  return <div className="shrink-0"><button type="button" onClick={download} disabled={busy || !ids.length} aria-label={"PDF · " + title} className={pdfClass}><Download className="size-4" aria-hidden="true" />{busy ? "Preparando…" : collection ? (lang === "gl" ? "PDF da colección" : "PDF de la colección") : "PDF"}</button>{failed && <p role="alert" className="mt-2 max-w-xs text-sm text-destructive">{lang === "gl" ? "Non se puido crear o PDF. Téntao de novo." : "No se pudo crear el PDF. Inténtalo de nuevo."}</p>}</div>
+  const hasPublishedPdfs = ids.every(id => Boolean(songbookSongPdf(id)))
+  const pdfLabel = hasPublishedPdfs ? "PDF con acordes" : "PDF"
+  if (href) return <a href={href} download aria-label={pdfLabel + " · " + title} className={pdfClass}><Download className="size-4" aria-hidden="true" />{collection ? (lang === "gl" ? "PDF do cancioneiro" : "PDF del cancionero") : "PDF"}</a>
+  return <div className="shrink-0"><button type="button" onClick={download} disabled={busy || !ids.length} aria-label={pdfLabel + " · " + title} className={pdfClass}><Download className="size-4" aria-hidden="true" />{busy ? "Preparando…" : collection ? pdfLabel : "PDF"}</button>{failed && <p role="alert" className="mt-2 max-w-xs text-sm text-destructive">{lang === "gl" ? "Non se puido crear o PDF. Téntao de novo." : "No se pudo crear el PDF. Inténtalo de nuevo."}</p>}</div>
 }
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -67,26 +75,28 @@ export function LyricsLibrary({ index, collections }: { index: LyricIndexEntry[]
       <div className="space-y-3">
         {visible.map(song => {
           const pdf = songbookSongPdf(song.id)
+          const hasChords = song.hasChords || Boolean(pdf)
           const isOpen = open === song.id
           const panelId = "lyric-panel-" + song.id
+          const previewLabel = isOpen ? (lang === "gl" ? "Pechar" : "Cerrar") : hasChords ? "Ver letra con acordes" : "Ver letra"
           return (
             <article key={song.id} className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="flex items-center gap-3 p-4 sm:px-5">
-                <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(song.id)} className="flex min-h-12 min-w-0 flex-1 items-center justify-between gap-3 text-left">
+                <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(song.id)} className="grid min-h-12 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-left sm:grid-cols-[minmax(0,1fr)_auto_auto]">
                   <span className="min-w-0">
                     <span className="block font-serif text-xl font-semibold">{song.title}</span>
                     <span className="mt-1 block text-xs text-muted-foreground">{song.album}</span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-2">
-                    {(song.hasChords || pdf) && <Guitar className="size-4 text-accent" aria-label="Con acordes" />}
-                    <span className="hidden text-sm text-muted-foreground sm:inline">{isOpen ? (lang === "gl" ? "Pechar" : "Cerrar") : "Ver letra"}</span>
-                    <ChevronDown className={"size-5 transition-transform " + (isOpen ? "rotate-180" : "")} />
+                  <span className="col-start-1 row-start-2 flex items-center gap-2 text-sm font-medium sm:col-start-2 sm:row-start-1 sm:text-muted-foreground">
+                    {hasChords && <Guitar className="hidden size-4 text-accent sm:block" aria-hidden="true" />}
+                    {previewLabel}
                   </span>
+                  <ChevronDown className={"col-start-2 row-span-2 row-start-1 size-5 transition-transform sm:col-start-3 sm:row-span-1 " + (isOpen ? "rotate-180" : "")} aria-hidden="true" />
                 </button>
                 <PdfDownload ids={[song.id]} title={song.title} href={pdf} />
               </div>
               {isOpen && (
-                <div id={panelId} aria-busy={pending[song.id]} className="border-t border-[#cbd8c5] bg-[#eff5eb] px-5 py-7 text-[#101610] sm:px-9">
+                <div id={panelId} aria-busy={pending[song.id]} className="border-t border-[#cbd8c5] bg-[#eff5eb] px-3 py-5 text-[#101610] sm:px-9 sm:py-7">
                   <div className={pdf ? undefined : "mx-auto max-w-2xl"}>
                     <Link href={lyricPath(song.id)} prefetch={false} className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
                       {lang === "gl" ? "Abrir páxina da canción" : "Abrir página de la canción"}<ArrowRight className="size-4" aria-hidden="true" />

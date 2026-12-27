@@ -14,7 +14,7 @@ import { albums, singles, featuredRelease } from "@/lib/content"
 export function HomeHighlights() {
   const { lang, tr } = useLanguage()
   const release = featuredRelease
-  const latestSingles = singles.filter(single => single.id !== release?.id).slice(0, 3)
+  const latestSingles = singles.filter(single => single.id !== release?.id).slice(0, 4)
   const otherAlbums = albums.filter(album => release?.kind !== "album" || album.id !== release.id).slice(0, 2)
 
   return <>
@@ -55,7 +55,7 @@ export function HomeHighlights() {
           <Link href="/singles" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">{tr.home.allSingles}<ArrowRight className="size-4" /></Link>
         </div>
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
-          {latestSingles.map(single => <Link key={single.id} href={`/singles#${single.id}`} className="group">
+          {latestSingles.map((single, index) => <Link key={single.id} href={`/singles#${single.id}`} className={index === 3 ? "group sm:hidden" : "group"}>
             <img src={single.cover} alt={single.title} loading="lazy" decoding="async" className="aspect-square w-full rounded-xl object-cover shadow-sm transition-transform group-hover:scale-[1.02]" />
             <h3 className="mt-3 text-balance font-uncial text-2xl leading-tight text-accent group-hover:underline">{single.title}</h3>
             <time dateTime={single.releaseDate} className="mt-1 block text-sm text-muted-foreground">{formatReleaseDate(single.releaseDate, lang)}</time>

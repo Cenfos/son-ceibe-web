@@ -50,11 +50,11 @@ function WordAlignedChordLine({ chords, text }: { chords: [number, string][]; te
 
   return (
     <div className="flex flex-wrap items-end gap-y-0.5">
-      {prefix && <span className="whitespace-pre-wrap">{prefix}</span>}
+      {prefix && <span className="min-w-0 whitespace-pre-wrap wrap-anywhere">{prefix}</span>}
       {chords.map(([offset, chord], index) => (
-        <span key={index} className="inline-flex max-w-full flex-col">
+        <span key={index} className="inline-flex max-w-full min-w-0 flex-col">
           <span className={`text-[0.9em] ${chordClass}`}>{chord}</span>
-          <span className="whitespace-pre-wrap">{text.slice(offset, chords[index + 1]?.[0])}</span>
+          <span className="whitespace-pre-wrap wrap-anywhere">{text.slice(offset, chords[index + 1]?.[0])}</span>
         </span>
       ))}
     </div>
@@ -74,9 +74,10 @@ function ScoreContent({ score, compact = false, wideVerses = false, alignWords =
   const columns = wideVerses
     ? "@min-[38rem]/score:columns-2 @min-[74rem]/score:columns-3"
     : `@min-[38rem]/score:columns-2 @min-[46rem]/score:columns-3 ${rowCount >= 68 && score.sections.length >= 4 ? "@min-[65rem]/score:columns-4" : ""}`
+  const lineSpacing = compact ? "@min-[38rem]/score:leading-[1.08]" : "@min-[38rem]/score:leading-[1.24]"
 
   return (
-    <div className="@container/score space-y-[0.85em] text-[#101610]">
+    <div className="@container/score space-y-[0.85em] wrap-anywhere text-[#101610]">
       <div className="rounded-lg border border-[#aebda6] bg-white/60 px-[0.8em] py-[0.5em] text-[0.92em] leading-tight">
         {score.guide.map((line, index) => (
           <p key={index}>
@@ -90,19 +91,28 @@ function ScoreContent({ score, compact = false, wideVerses = false, alignWords =
         {score.sections.map(({ title, lines }, index) => (
           <section key={index} className={compact ? "mb-[0.55em] break-inside-avoid leading-[1.05]" : "mb-[0.75em] break-inside-avoid"}>
             <h4 className="mb-[0.15em] font-bold">{title}</h4>
-            {lines.map(({ text, kind, chords }, lineIndex) => alignWords && chords?.length ? (
-              <WordAlignedChordLine key={lineIndex} chords={chords} text={text} />
-            ) : (
-              <div key={lineIndex} className={compact ? "leading-[1.08]" : "leading-[1.24]"}>
-                {chords && (wideVerses ? <ResponsiveChordLine chords={chords} text={text} /> : (
-                  <p className={`whitespace-pre text-[0.9em] ${chordClass}`}>
-                    {chords.map(([offset, chord], i) => {
-                      const previous = chords[i - 1]
-                      return " ".repeat(previous ? Math.max(1, offset - previous[0] - previous[1].length) : offset) + chord
-                    }).join("")}
-                  </p>
-                ))}
-                <p className={kind === "sequence" ? chordClass : kind === "repeat" ? "text-[0.92em] italic" : undefined}>{text}</p>
+            {lines.map(({ text, kind, chords }, lineIndex) => (
+              <div key={lineIndex} className={`leading-[1.4] ${lineSpacing}`}>
+                {chords?.length ? (
+                  <>
+                    <div className={alignWords ? undefined : "@min-[38rem]/score:hidden"}>
+                      <WordAlignedChordLine chords={chords} text={text} />
+                    </div>
+                    {!alignWords && (
+                      <div className="hidden @min-[38rem]/score:block">
+                        {wideVerses ? <ResponsiveChordLine chords={chords} text={text} /> : (
+                          <p className={`whitespace-pre text-[0.9em] ${chordClass}`}>
+                            {chords.map(([offset, chord], i) => {
+                              const previous = chords[i - 1]
+                              return " ".repeat(previous ? Math.max(1, offset - previous[0] - previous[1].length) : offset) + chord
+                            }).join("")}
+                          </p>
+                        )}
+                        <p>{text}</p>
+                      </div>
+                    )}
+                  </>
+                ) : <p className={kind === "sequence" ? chordClass : kind === "repeat" ? "text-[0.92em] italic" : undefined}>{text}</p>}
               </div>
             ))}
           </section>
@@ -112,10 +122,9 @@ function ScoreContent({ score, compact = false, wideVerses = false, alignWords =
   )
 }
 
-const minSize = 9
+const minSize = 16
 const maxSize = 22
-const defaultSize = 16
-const controlClass = "inline-flex min-h-9 items-center gap-2 rounded-full border border-[#aebda6] bg-white px-3 text-sm font-semibold text-[#101610] hover:bg-[#e3ecdd]"
+const controlClass = "inline-flex min-h-11 items-center gap-2 rounded-full border border-[#aebda6] bg-white px-3 text-sm font-semibold text-[#101610] hover:bg-[#e3ecdd]"
 
 function fitScore(viewport: HTMLDivElement, content: HTMLDivElement) {
   let size = maxSize
@@ -128,9 +137,26 @@ function fitScore(viewport: HTMLDivElement, content: HTMLDivElement) {
   return minSize
 }
 
+function SizeControl({ label, size, onSizeChange }: { label: string; size: number; onSizeChange: (size: number) => void }) {
+  return (
+    <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+      {label}
+      <input
+        type="range"
+        min={minSize}
+        max={maxSize}
+        value={size}
+        onChange={event => onSizeChange(event.currentTarget.valueAsNumber)}
+        className="h-9 w-20 accent-[#a51620] sm:w-24"
+      />
+    </label>
+  )
+}
+
 export function SongbookScore({ id, title }: { id: string; title: string }) {
   const { lang } = useLanguage()
-  const [size, setSize] = useState(defaultSize)
+  const [inlineSize, setInlineSize] = useState(minSize)
+  const [expandedSize, setExpandedSize] = useState(minSize)
   const [expanded, setExpanded] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
@@ -142,26 +168,15 @@ export function SongbookScore({ id, title }: { id: string; title: string }) {
 
   useLayoutEffect(() => {
     if (!expanded || !dialog.current || !viewport.current || !content.current) return
-    dialog.current.showModal()
-    const fitted = fitScore(viewport.current, content.current)
-    setSize(fitted)
+    if (!dialog.current.open) dialog.current.showModal()
+    if (viewport.current.clientWidth >= 640) {
+      setExpandedSize(fitScore(viewport.current, content.current))
+    }
   }, [expanded])
 
   if (!score) return null
 
-  const sizeControl = (
-    <label className="flex items-center gap-2 text-sm font-semibold">
-      {lang === "gl" ? "Tamaño do texto" : "Tamaño del texto"}
-      <input
-        type="range"
-        min={minSize}
-        max={maxSize}
-        value={size}
-        onChange={event => setSize(event.currentTarget.valueAsNumber)}
-        className="w-24 accent-[#a51620]"
-      />
-    </label>
-  )
+  const sizeLabel = lang === "gl" ? "Tamaño do texto" : "Tamaño del texto"
 
   const logo = (
     <Image
@@ -177,14 +192,14 @@ export function SongbookScore({ id, title }: { id: string; title: string }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        {sizeControl}
+        <SizeControl label={sizeLabel} size={inlineSize} onSizeChange={setInlineSize} />
         <button type="button" className={controlClass} onClick={() => setExpanded(true)}>
           <Maximize2 className="size-4" aria-hidden="true" />
           {lang === "gl" ? "Vista ampla" : "Vista amplia"}
         </button>
         <div className="ml-auto">{logo}</div>
       </div>
-      <div style={{ fontSize: size }}><ScoreContent score={score} wideVerses={wideVerses} alignWords={alignWords} /></div>
+      <div style={{ fontSize: inlineSize }}><ScoreContent score={score} wideVerses={wideVerses} alignWords={alignWords} /></div>
       <dialog
         ref={dialog}
         aria-labelledby={headingId}
@@ -193,25 +208,27 @@ export function SongbookScore({ id, title }: { id: string; title: string }) {
       >
         {expanded && (
           <div className="flex h-full min-h-0 flex-col">
-            <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#aebda6] px-4 py-2 sm:px-6">
-              <h3 id={headingId} className="mr-auto font-serif text-xl font-semibold">{title}</h3>
-              {sizeControl}
+            <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#aebda6] px-3 py-2 sm:px-6">
+              <div className="flex w-full items-center gap-3 sm:w-auto sm:flex-1">
+                <h3 id={headingId} className="min-w-0 flex-1 wrap-anywhere font-serif text-lg leading-tight font-semibold sm:text-xl">{title}</h3>
+                <button type="button" className={controlClass} onClick={() => dialog.current?.close()}>
+                  <X className="size-4" aria-hidden="true" />
+                  {lang === "gl" ? "Pechar" : "Cerrar"}
+                </button>
+              </div>
+              <SizeControl label={sizeLabel} size={expandedSize} onSizeChange={setExpandedSize} />
               <button type="button" className={controlClass} onClick={() => {
                 if (viewport.current && content.current) {
-                  setSize(fitScore(viewport.current, content.current))
+                  setExpandedSize(fitScore(viewport.current, content.current))
                   viewport.current.scrollTop = 0
                 }
               }}>
                 {lang === "gl" ? "Axustar á pantalla" : "Ajustar a la pantalla"}
               </button>
-              <button type="button" className={controlClass} onClick={() => dialog.current?.close()}>
-                <X className="size-4" aria-hidden="true" />
-                {lang === "gl" ? "Pechar" : "Cerrar"}
-              </button>
-              {logo}
+              <div className="hidden sm:block">{logo}</div>
             </header>
             <div ref={viewport} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <div ref={content} style={{ fontSize: size }} className="px-4 py-3 sm:px-6">
+              <div ref={content} style={{ fontSize: expandedSize }} className="px-3 py-3 sm:px-6">
                 <ScoreContent score={score} compact wideVerses={wideVerses} alignWords={alignWords} />
               </div>
             </div>

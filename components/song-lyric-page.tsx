@@ -82,7 +82,7 @@ export function SongLyricPage({ id, song, isSingle, hasChords, hasScore, pdfHref
         </div>
         <p role="status" className="mt-2 text-sm text-muted-foreground">{copyStatus && text[copyStatus]}</p>
       </header>
-      <div className="overflow-x-auto rounded-2xl border border-[#cbd8c5] bg-[#eff5eb] px-5 py-7 text-[#101610] sm:px-9">
+      <div className="overflow-x-auto rounded-2xl border border-[#cbd8c5] bg-[#eff5eb] px-3 py-5 text-[#101610] sm:px-9 sm:py-7">
         {hasScore ? <SongbookScore id={id} title={song.title} /> : <div lang="gl"><SongLyricsBody song={song} /></div>}
       </div>
     </article>

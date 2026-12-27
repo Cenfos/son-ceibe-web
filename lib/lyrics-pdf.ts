@@ -1,4 +1,6 @@
 import type { SongLyric } from "@/lib/lyrics/types"
+import { loadLyric } from "@/lib/load-lyric"
+import { songbookSongPdf } from "@/lib/songbook-downloads"
 
 export async function createLyricsPdf(songs: SongLyric[], title: string, logoPng?: Uint8Array) {
   const { PDFDocument, StandardFonts, rgb, pushGraphicsState, popGraphicsState, moveTo, lineTo, closePath, clip, endPath } = await import("pdf-lib")
@@ -136,8 +138,36 @@ export async function createLyricsPdf(songs: SongLyric[], title: string, logoPng
   return doc.save()
 }
 
+export async function downloadSongbookResultsPdf(ids: readonly string[], title: string) {
+  const { PDFDocument } = await import("pdf-lib")
+  const sources = await Promise.all(ids.map(async id => {
+    const href = songbookSongPdf(id)
+    if (!href) {
+      const song = await loadLyric(id)
+      return createLyricsPdf([song], song.title)
+    }
+    const response = await fetch(href)
+    if (!response.ok) throw new Error("No se pudo cargar el PDF de " + id)
+    return response.arrayBuffer()
+  }))
+
+  const result = await PDFDocument.create()
+  result.setTitle(title + " · Son Ceibe")
+  result.setAuthor("Camilo Rodríguez · Son Ceibe")
+  for (const bytes of sources) {
+    // Use the songbook pages as published, preserving chord placement.
+    const source = await PDFDocument.load(bytes)
+    const pages = await result.copyPages(source, source.getPageIndices())
+    for (const page of pages) result.addPage(page)
+  }
+  downloadPdf(await result.save(), title)
+}
+
 export async function downloadLyricsPdf(songs: SongLyric[], title: string) {
-  const bytes = await createLyricsPdf(songs, title)
+  downloadPdf(await createLyricsPdf(songs, title), title)
+}
+
+function downloadPdf(bytes: Uint8Array, title: string) {
   const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }))
   const link = document.createElement("a")
   link.href = url
