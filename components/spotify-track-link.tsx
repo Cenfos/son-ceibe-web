@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { spotifyTrackHref } from "@/lib/spotify-tracks"
 
-function openSpotifyWindow(event: MouseEvent<HTMLAnchorElement>) {
+function openSpotifyWindow(event: MouseEvent<HTMLAnchorElement>, href: string) {
   if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   if (!window.matchMedia("(pointer: fine)").matches || window.screen.availWidth < 768) return
 
@@ -13,11 +13,11 @@ function openSpotifyWindow(event: MouseEvent<HTMLAnchorElement>) {
   const height = Math.min(620, Math.max(240, window.screen.availHeight - 80))
   const left = window.screenX + Math.max(0, window.outerWidth - width - 16)
   const top = window.screenY + 36
-  const spotifyWindow = window.open("", "_blank", `popup,width=${width},height=${height},left=${left},top=${top}`)
+  // A named window reuses the same player for our verified Spotify track URLs.
+  const spotifyWindow = window.open(href, "sonceibe-spotify", `popup,width=${width},height=${height},left=${left},top=${top}`)
   if (!spotifyWindow) return
-  spotifyWindow.opener = null
-  spotifyWindow.location.replace(event.currentTarget.href)
   event.preventDefault()
+  spotifyWindow.focus()
 }
 
 export function SpotifyTrackLink({ id, preferSingle }: { id: string; preferSingle?: boolean }) {
@@ -30,7 +30,7 @@ export function SpotifyTrackLink({ id, preferSingle }: { id: string; preferSingl
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={openSpotifyWindow}
+      onClick={event => openSpotifyWindow(event, href)}
       className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {lang === "gl" ? "Escoitar en Spotify" : "Escuchar en Spotify"}
