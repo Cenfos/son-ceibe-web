@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Download, Guitar, Search } from "lucide-react"
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Download, Search } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { SongbookScore } from "@/components/songbook-score"
 import { SongLyricsBody } from "@/components/song-lyrics-body"
@@ -14,6 +14,7 @@ import type { SongLyric } from "@/lib/lyrics/types"
 import type { LyricIndexEntry, LyricCollection } from "@/lib/lyrics-library-types"
 
 const pdfClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold hover:bg-secondary disabled:opacity-60"
+const collectionLinkClass = "inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-3 text-sm font-semibold hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
 
 function PdfDownload({ ids, title, collection = false, href }: { ids: string[]; title: string; collection?: boolean; href?: string }) {
   const { lang } = useLanguage()
@@ -67,15 +68,15 @@ export function LyricsLibrary({ index, collections, activeCollection }: {
     setOpen(id)
     if (!songbookSongPdf(id) && !loaded[id] && !pending[id]) void fetchSong(id)
   }
-  return <section className={`mx-auto max-w-6xl px-4 md:px-6 ${activeCollection ? "py-5 md:py-8" : "py-12 md:py-16"}`}>
+  return <section className={`mx-auto px-4 md:px-6 ${activeCollection ? "max-w-5xl py-5 md:py-8" : "max-w-6xl py-12 md:py-16"}`}>
     {activeCollection ? (
       <header>
-        <nav className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-0.5" aria-label="Navegación de letras">
-          <Link href="/letras" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
+        <nav className="mb-4 flex flex-wrap items-center gap-2" aria-label="Navegación de letras">
+          <a href="/letras" className={collectionLinkClass}>
             <ArrowLeft className="size-4" aria-hidden="true" />
             {lang === "gl" ? "Volver aos discos" : "Volver a los discos"}
-          </Link>
-          {collection && <Link href={lyricCollectionPath("todas")} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">{allSongsLabel}</Link>}
+          </a>
+          {collection && <a href={lyricCollectionPath("todas")} className={collectionLinkClass + " text-primary"}>{allSongsLabel}</a>}
         </nav>
         <h1 className={`text-balance font-uncial text-3xl leading-tight md:text-5xl ${collection && !collection.singles ? "text-accent" : "text-flag-blue"}`}>{title}</h1>
       </header>
@@ -90,25 +91,25 @@ export function LyricsLibrary({ index, collections, activeCollection }: {
     {!showResults ? <>
       <nav aria-label={lang === "gl" ? "Escoller colección" : "Elegir colección"} className="grid gap-4 sm:grid-cols-3">
         {collections.map(item => (
-          <Link key={item.id} href={lyricCollectionPath(item.id)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-secondary">
+          <a key={item.id} href={lyricCollectionPath(item.id)} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <Image src={item.cover} alt="" width={160} height={160} sizes="80px" className="size-20 shrink-0 rounded-lg object-cover shadow-sm" />
-            <span className="min-w-0"><span className="block font-serif text-xl font-semibold leading-snug">{item.title}</span><span className="mt-2 block text-sm text-muted-foreground">{item.count + " letras"}</span></span>
-          </Link>
+            <span className="min-w-0"><span className={`block font-uncial text-2xl leading-tight group-hover:underline ${item.singles ? "text-flag-blue" : "text-accent"}`}>{item.title}</span><span className="mt-2 block text-sm text-muted-foreground">{item.count + " letras"}</span></span>
+          </a>
         ))}
       </nav>
       <div className="mt-5 flex justify-center">
-        <Link href={lyricCollectionPath("todas")} className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-semibold hover:bg-secondary">{allSongsLabel}</Link>
+        <a href={lyricCollectionPath("todas")} className={collectionLinkClass + " text-primary"}>{allSongsLabel}</a>
       </div>
       <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-dashed border-border px-6 py-10 text-center"><BookOpen className="mx-auto size-8 text-accent" aria-hidden="true" /><h2 className="mt-4 font-serif text-2xl font-semibold">{lang === "gl" ? "Cada canción ten a súa historia" : "Cada canción tiene su historia"}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{lang === "gl" ? "Escolle unha colección de arriba ou escribe un título no buscador para empezar." : "Elige una colección de arriba o escribe un título en el buscador para empezar."}</p></div>
     </> : <div>
       <header className="mb-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
         <div>
-          {!activeCollection && <h2 className="mb-1 font-serif text-2xl font-semibold">{lang === "gl" ? "Resultados da busca" : "Resultados de la búsqueda"}</h2>}
+          {!activeCollection && <h2 className="mb-1 font-uncial text-2xl text-flag-blue">{lang === "gl" ? "Resultados da busca" : "Resultados de la búsqueda"}</h2>}
           <p role="status" className="text-sm text-muted-foreground">{visible.length} {visible.length === 1 ? "canción" : lang === "gl" ? "cancións" : "canciones"}</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {collection && <Link prefetch={false} href={collection.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline">{collection.singles ? "Ver singles" : (lang === "gl" ? "Escoitar o disco" : "Escuchar el disco")}<ArrowRight className="size-4" aria-hidden="true" /></Link>}
-          {!activeCollection && <Link href={lyricCollectionPath("todas")} className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">{allSongsLabel}</Link>}
+          {!activeCollection && <a href={lyricCollectionPath("todas")} className={collectionLinkClass + " text-primary"}>{allSongsLabel}</a>}
           {visible.length > 0 && <PdfDownload ids={visible.map(song => song.id)} title={searching ? title + " - " + query.trim() : title} collection href={searching ? undefined : songbookAlbumPdf(collection?.id)} />}
         </div>
       </header>
@@ -123,16 +124,13 @@ export function LyricsLibrary({ index, collections, activeCollection }: {
           return (
             <article key={song.id} className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="flex items-center gap-3 p-4 sm:px-5">
-                <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(song.id)} className="grid min-h-12 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-left sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+                <button type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(song.id)} className="group grid min-h-12 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                   <span className="min-w-0">
-                    <span className="block font-serif text-xl font-semibold">{song.title}</span>
-                    <span className="mt-1 block text-xs text-muted-foreground">{song.album}</span>
+                    <span className="block font-uncial text-2xl leading-tight text-accent group-hover:underline">{song.title}</span>
+                    {song.album !== collection?.title && <span className="mt-1 block text-xs text-muted-foreground">{song.album}</span>}
+                    <span className="mt-1.5 block text-sm font-medium">{previewLabel}</span>
                   </span>
-                  <span className="col-start-1 row-start-2 flex items-center gap-2 text-sm font-medium sm:col-start-2 sm:row-start-1 sm:text-muted-foreground">
-                    {hasChords && <Guitar className="hidden size-4 text-accent sm:block" aria-hidden="true" />}
-                    {previewLabel}
-                  </span>
-                  <ChevronDown className={"col-start-2 row-span-2 row-start-1 size-5 transition-transform sm:col-start-3 sm:row-span-1 " + (isOpen ? "rotate-180" : "")} aria-hidden="true" />
+                  <ChevronDown className={"size-5 transition-transform " + (isOpen ? "rotate-180" : "")} aria-hidden="true" />
                 </button>
                 <PdfDownload ids={[song.id]} title={song.title} href={pdf} />
               </div>

@@ -66,7 +66,6 @@ export default async function LyricPage({ params }: LyricPageProps) {
       <SongLyricPage
         id={id}
         song={song}
-        isSingle={Boolean(single)}
         hasChords={hasChords}
         hasScore={hasScore}
         pdfHref={pdfHref}
